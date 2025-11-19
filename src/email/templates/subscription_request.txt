@@ -1,0 +1,26 @@
+WINE CLUB - ABBONAMENTI | JOSETTA SAFFIRIO
+
+Ciao {{user_name}},
+
+grazie per aver scelto l'{{subscription_name}} del Saffirio Wine Club.
+
+Abbiamo ricevuto la tua richiesta
+
+Stiamo preparando tutto per il tuo abbonamento.
+
+Il tuo abbonamento:
+- Abbonamento: {{subscription_name}}
+- Durata: {{duration}}
+- Importo: € {{amount}}
+
+Cosa riceverai:
+{{subscription_description}}
+
+---
+
+Per ogni dubbio puoi consultare la pagina FAQ ({{faq_url}}) o puoi scriverci a info@josettasaffirio.com
+
+Taste the time.
+A presto.
+Il team Saffirio
+

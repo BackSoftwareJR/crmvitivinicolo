@@ -1,0 +1,8 @@
+
+{{site_name}}
+
+Template: {{template_name}}
+
+Cordiali saluti,
+Il team di {{site_name}}
+        

@@ -1,0 +1,17 @@
+Thank you for taking part in an experience with us – Cantina Saffirio
+
+Hi {{user_name}},
+
+it was a pleasure to meet you and spend some time together.
+We hope that the experience gave you the chance to connect with the spirit of our winery and with nature, and we invite you to discover the Saffirio Wine Club.
+
+An exclusive space dedicated to those who, like you, enjoy great wines created with respect for the land and the heritage of history. A gesture that opens the doors to rare wines, dedicated experiences and a direct relationship with the winery.
+
+{{cta_text}}: {{wine_club_url}}
+
+With your reserved place at the Saffirio winery, you will have access to benefits on purchases, access to rare vintages, bespoke gifts, a personal sommelier and much more. Signing up is free and easy.
+
+Taste the time.
+See you soon.
+The Saffirio team
+

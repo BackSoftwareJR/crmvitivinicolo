@@ -1,0 +1,31 @@
+<?php
+return [
+    'email_subject' => 'Booking Cancelled - Cantina Josetta Saffirio',
+    'greeting' => 'Dear',
+    'cancellation_alert_title' => 'Booking Cancelled',
+    'cancellation_alert_message' => 'Your booking has been cancelled by our staff.',
+    'cancellation_message' => 'We regret to inform you that your booking has been cancelled. Below you will find all the details of the cancelled booking.',
+    'booking_details_title' => 'Cancelled Booking Details',
+    'booking_number_label' => 'Booking Number',
+    'event_label' => 'Experience',
+    'date_label' => 'Date',
+    'time_label' => 'Time',
+    'location_label' => 'Location',
+    'guests_label' => 'Guests',
+    'guests_text' => 'people',
+    'amount_label' => 'Amount',
+    'cancellation_reason_title' => 'Cancellation Reason',
+    'refund_info_title' => 'Refund Information',
+    'refund_message_not_required' => 'No refund is required for this booking.',
+    'refund_message_pending' => 'The refund is being processed and will be completed within the next business days.',
+    'refund_message_completed' => 'The refund has been completed and should appear on your payment method within 5-10 business days.',
+    'refund_amount_label' => 'Refund Amount',
+    'contact_title' => 'Have Questions?',
+    'contact_message' => 'If you have any questions about this cancellation, please don\'t hesitate to contact us:',
+    'phone_label' => 'Phone',
+    'closing_message' => 'We apologize for the inconvenience and hope to welcome you in the future at our winery.',
+    'signature' => 'The Saffirio team',
+    'footer_message' => 'Thank you for choosing Cantina Josetta Saffirio',
+    'automatic_email_notice' => 'This is an automated email, please do not reply directly to this message.'
+];
+?>

@@ -1,0 +1,196 @@
+/**
+ * Fixes for Esperienze page
+ * Version: 1.0.1
+ */
+
+/* Fix per il titolo della hero section - renderlo bianco */
+.hero-luxury-title {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ======= FIX 1: Rimuovi l'effetto parallasse che causa spazi bianchi ======= */
+.experiences-luxury-hero {
+    transform: none !important; /* Disattiva completamente il parallasse */
+}
+
+/* ======= FIX 2: Cambia sfondo da nero a bianco ======= */
+.experiences-luxury-main,
+.experiences-luxury-sections,
+.experience-luxury-section {
+    background: #FFFFFF !important;
+}
+
+/* ======= FIX 3: Migliorare lo stile dei box delle esperienze ======= */
+.experience-luxury-section {
+    min-height: auto !important;
+    margin-bottom: 3rem !important;
+    padding: 2rem 0 !important;
+}
+
+.section-content-wrapper {
+    background: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #EAE5D9;
+    /* Compatta il box: niente altezza forzata a viewport */
+    min-height: auto !important;
+    align-items: center !important;
+}
+
+.section-content {
+    background: #FFFFFF !important;
+    color: #333333 !important;
+    max-width: 100% !important;
+    padding: 2.5rem !important;
+    box-shadow: none !important;
+}
+
+/* Layout affiancato compatto su desktop */
+@media (min-width: 1025px) {
+    .section-content { max-width: 55% !important; }
+    .section-visual { max-width: 45% !important; }
+}
+
+/* Allinea verticalmente l'immagine al contenuto e riduci l'altezza */
+.section-visual { 
+    display: flex;
+    align-items: center;
+}
+
+.visual-main {
+    height: 320px !important;
+}
+
+/* Titoli dei box in nero */
+.section-title {
+    color: #333333 !important;
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+}
+
+/* Descrizione in grigio scuro */
+.section-description {
+    color: #666666 !important;
+}
+
+/* Dettagli in grigio più chiaro */
+.detail-item {
+    background: #F8F8F8;
+    border-radius: 6px;
+    padding: 1rem;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+    background: #F0F0F0;
+    transform: translateY(-3px);
+}
+
+.detail-label {
+    color: #666666 !important;
+}
+
+.detail-value {
+    color: #333333 !important;
+    font-weight: 600 !important;
+}
+
+/* Badge migliorati */
+.badge-available {
+    background: #EAE5D9;
+    color: #A39067;
+    border-radius: 4px;
+    padding: 0.4rem 1rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+/* ======= FIX 4: Bottoni migliorati ======= */
+.btn-luxury-section {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.btn-luxury-section.primary {
+    background-color: #A39067;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-luxury-section.primary:hover {
+    background-color: #333333;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border: none !important;
+}
+
+.btn-luxury-section.secondary {
+    background-color: transparent;
+    color: #A39067 !important;
+    border: 1px solid #A39067 !important;
+    box-shadow: none;
+}
+
+.btn-luxury-section.secondary:hover {
+    background-color: #A39067;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+    border-color: #A39067 !important;
+}
+
+/* Fix per la visualizzazione mobile */
+@media (max-width: 768px) {
+    .section-content-wrapper {
+        flex-direction: column !important;
+    }
+    
+    .section-content {
+        max-width: 100% !important;
+        padding: 2rem !important;
+    }
+    
+    .section-visual {
+        max-width: 100% !important;
+        height: 250px !important;
+    }
+    
+    .visual-main {
+        height: 250px !important;
+    }
+}
+
+/* Correzioni generali */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Correzione per la section section-price-action */
+.section-price-action {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1.5rem !important;
+}
+
+.section-price {
+    margin-bottom: 1rem;
+}
+
+.price-currency, .price-amount {
+    color: #A39067 !important;
+}

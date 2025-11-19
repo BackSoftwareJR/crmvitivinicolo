@@ -1,0 +1,17 @@
+Grazie per la tua esperienza trascorsa con noi – Cantina Saffirio
+
+Ciao {{user_name}},
+
+siamo grati di averti conosciuto e di aver trascorso del tempo insieme.
+Con la speranza che l’esperienza sia stata un momento di autentica connessione con lo spirito della nostra cantina, ti invitiamo a scoprire il Saffirio Wine Club.
+
+Uno spazio esclusivo dedicato a chi, come te, ama i grandi vini nati dall’espressione di un profondo legame con la terra e con le radici dell’eredità storica. Un gesto che apre le porte a vini rari, esperienze dedicate e a un rapporto diretto con la cantina.
+
+{{cta_text}}: {{wine_club_url}}
+
+Con il tuo posto riservato nella Cantina Saffirio avrai accesso a vantaggi sugli acquisti, annate rare, regali su misura, un personal sommelier e molto altro. L’iscrizione è gratuita e semplice.
+
+Taste the time.
+A presto.
+Il team Saffirio
+

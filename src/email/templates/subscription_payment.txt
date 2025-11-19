@@ -1,0 +1,33 @@
+WINE CLUB - ABBONAMENTI | JOSETTA SAFFIRIO
+
+Ciao {{user_name}},
+
+grazie per aver scelto l'{{subscription_name}} del Saffirio Wine Club.
+
+Per rinnovare la tua sottoscrizione e ricevere la tua box, ti invitiamo a procedere con il pagamento.
+
+Il tuo abbonamento:
+- Abbonamento: {{subscription_name}}
+- Durata: {{duration}}
+- Importo: € {{amount}}
+
+Cosa riceverai:
+{{subscription_description}}
+
+Procedi al pagamento:
+{{payment_link}}
+
+---
+
+Riceverai una mail di conferma del pagamento andato a buon fine.
+
+Una volta ricevuto il tuo ordine entro i prossimi 10 giorni lavorativi riceverai la tua box.
+
+---
+
+Per ogni dubbio puoi consultare la pagina FAQ ({{faq_url}}) o puoi scriverci a info@josettasaffirio.com
+
+Taste the time.
+A presto.
+Il team Saffirio
+

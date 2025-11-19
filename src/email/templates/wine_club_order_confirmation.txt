@@ -1,0 +1,40 @@
+WINE CLUB - SHOP | JOSETTA SAFFIRIO
+
+Ciao {{user_name}},
+
+grazie per il tuo acquisto nel Wine Club Shop. Il tuo ordine è stato ricevuto e confermato.
+
+DETTAGLI ORDINE:
+- Numero ordine: {{order_number}}
+- Data ordine: {{order_date}}
+- Stato: {{order_status}}
+- Metodo di pagamento: {{payment_method}}
+- Totale: €{{total_amount}}
+
+PRODOTTI ORDINATI:
+{{order_items_text}}
+
+RIEPILOGO:
+- Subtotale: €{{subtotal}}
+{{shipping_text}}
+{{discount_text}}
+- Totale: €{{total_amount}}
+
+INFORMAZIONI SPEDIZIONE:
+Indirizzo di spedizione:
+{{shipping_address}}
+
+PROSSIMI PASSI:
+Il tuo ordine è stato confermato e verrà preparato per la spedizione.
+Riceverai un'email di notifica quando l'ordine verrà spedito, con il codice di tracciamento per seguire la consegna.
+I tempi di spedizione sono generalmente di 3-5 giorni lavorativi per l'Italia.
+Puoi visualizzare tutti i dettagli del tuo ordine e tracciare la spedizione dalla tua area personale: {{my_orders_url}}
+
+Come raggiungerci: https://maps.google.com/?q=Josetta+Saffirio+Localit%C3%A0+Castelletto+39+Monforte+d%27Alba
+
+Hai qualche dubbio? Scrivici a info@josettasaffirio.com oppure consulta la sezione FAQ sul nostro sito.
+
+Taste the time.
+A presto.
+Il team Saffirio
+

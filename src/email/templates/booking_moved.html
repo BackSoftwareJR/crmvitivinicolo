@@ -1,0 +1,81 @@
+<div style="padding:28px 22px; font-size:16px; line-height:1.75; color:#111111; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Helvetica Neue', sans-serif;">
+  <div style="margin:0 0 6px 0; font-size:18px; letter-spacing:.16em; color:#9b7a2f; text-transform:uppercase; font-weight:700;">{{i18n_subject}}</div>
+  <div style="height:1px; background:linear-gradient(90deg, rgba(201,169,97,0.85) 0%, rgba(201,169,97,0.25) 60%, rgba(201,169,97,0) 100%); margin:14px 0 22px 0;"></div>
+
+  <p style="margin:0 0 16px 0;">{{i18n_hi}} {{user_name}},</p>
+
+  <p style="margin:0 0 32px 0;">{{i18n_opening}}</p>
+
+  <h3 style="margin:24px 0 10px 0; font-size:17px; color:#0f0f0f; font-weight:700; letter-spacing:.02em; text-transform:uppercase;">{{i18n_experience_details}}</h3>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border:1px solid #ece7db; border-radius:12px; background:#fbf9f4;">
+    <tr>
+      <td style="padding:12px 14px; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">{{i18n_experience}}</td>
+      <td style="padding:12px 14px; font-size:16px; color:#111;">{{experience_title}}</td>
+    </tr>
+    <tr>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">{{i18n_guests}}</td>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; font-size:16px; color:#111;">{{guests_count}}</td>
+    </tr>
+    <tr>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">{{i18n_booking_id}}</td>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; font-size:16px; color:#111;">#{{booking_id}}</td>
+    </tr>
+  </table>
+
+  <h3 style="margin:24px 0 10px 0; font-size:17px; color:#0f0f0f; font-weight:700; letter-spacing:.02em; text-transform:uppercase;">{{i18n_old_date_title}}</h3>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border:1px solid #ece7db; border-radius:12px; background:#fbf9f4;">
+    <tr>
+      <td style="padding:12px 14px; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em; text-decoration:line-through;">{{i18n_old_date}}</td>
+      <td style="padding:12px 14px; font-size:16px; color:#6b6b6b; text-decoration:line-through;">{{original_date}} {{original_time}}</td>
+    </tr>
+  </table>
+
+  <h3 style="margin:24px 0 10px 0; font-size:17px; color:#0f0f0f; font-weight:700; letter-spacing:.02em; text-transform:uppercase;">{{i18n_new_date_title}}</h3>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border:1px solid #ece7db; border-radius:12px; background:#fbf9f4;">
+    <tr>
+      <td style="padding:12px 14px; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em; font-weight:600;">{{i18n_new_date}}</td>
+      <td style="padding:12px 14px; font-size:16px; color:#111; font-weight:600;">{{new_date}} {{new_time}}</td>
+    </tr>
+  </table>
+
+  {{#reason}}
+  <h3 style="margin:24px 0 10px 0; font-size:17px; color:#0f0f0f; font-weight:700; letter-spacing:.02em; text-transform:uppercase;">{{i18n_reason_title}}</h3>
+
+  <div style="background:#fbf9f4; border:1px solid #ece7db; border-radius:12px; padding:20px; margin:12px 0 32px 0;">
+    <p style="margin:0; color:#111;">{{reason}}</p>
+  </div>
+  {{/reason}}
+
+  <p style="margin:24px 0 32px 0;">{{i18n_confirmation_message}}</p>
+
+  <div style="height:1px; background-color:#e5e5e5; margin:32px 0;"></div>
+
+  <p style="margin:32px 0 12px 0;">{{i18n_manage_autonomy}}</p>
+
+  <ul style="margin:8px 0 20px 0; padding-left:20px; list-style:none;">
+    <li style="margin:6px 0; padding-left:0;">{{i18n_cancellation_free}}</li>
+    <li style="margin:6px 0; padding-left:0;">{{i18n_cancellation_50}}</li>
+  </ul>
+
+  <div style="margin:20px 0 28px 0; text-align:center;">
+    <a href="{{manage_url}}" data-brand-color="{{brand_color}}" style="background-color:#C9A961; color:#ffffff; padding:12px 24px; border-radius:999px; text-decoration:none; display:inline-block; font-weight:700; letter-spacing:.04em; box-shadow:0 6px 14px rgba(201,169,97,0.25);">{{i18n_manage_cta}}</a>
+  </div>
+
+  <div style="height:1px; background-color:#e5e5e5; margin:28px 0;"></div>
+
+  <p style="margin:20px 0 20px 0;"><strong>{{i18n_how_to_reach_label}}:</strong> <a href="{{map_url}}" style="color:#C9A961; text-decoration:underline;">{{i18n_map_cta}}</a></p>
+
+  <div style="height:1px; background-color:#e5e5e5; margin:28px 0;"></div>
+
+  <p style="margin:20px 0 12px 0;">{{i18n_doubts}}</p>
+
+  <div style="height:1px; background-color:#e5e5e5; margin:28px 0;"></div>
+
+  <p style="margin:20px 0 16px 0;">{{i18n_closing}}</p>
+
+  <p style="margin:18px 0 2px 0; color:#5a5a5a; font-style:italic;">{{i18n_tagline}}</p>
+  <p style="margin:0;">{{i18n_team}}</p>
+</div>

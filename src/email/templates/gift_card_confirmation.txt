@@ -1,0 +1,45 @@
+LA TUA GIFT CARD JOSETTA SAFFIRIO È PRONTA!
+
+Caro {{buyer_name}},
+
+Grazie per aver scelto le nostre esperienze! La tua Gift Card Josetta Saffirio è stata creata con successo.
+
+DETTAGLI GIFT CARD:
+-------------------
+Codice: {{gift_card_code}}
+Valore: € {{gift_card_amount}}
+Valida fino al: {{expiry_date}}
+
+{{#if custom_message}}
+Messaggio personalizzato:
+"{{custom_message}}"
+{{/if}}
+
+COME UTILIZZARE LA GIFT CARD:
+-----------------------------
+1. Scegli l'esperienza sul nostro sito web tra tutte quelle disponibili
+2. Inserisci il codice durante la prenotazione per applicare il credito
+3. Il credito rimanente può essere utilizzato per acquisti di vino in cantina
+
+SCOPRI LE ESPERIENZE:
+{{site_url}}/index_esperienze.php
+
+IMPORTANTE:
+-----------
+* La Gift Card ha validità di 12 mesi dalla data di acquisto
+* Conserva il codice in un luogo sicuro
+* Per assistenza scrivi a info@josettasaffirio.it
+
+Grazie per aver scelto di regalare un'esperienza autentica nelle Langhe. 
+Siamo sicuri che {{recipient_name}} vivrà momenti indimenticabili tra i nostri vigneti.
+
+Con affetto,
+Il team Josetta Saffirio
+
+---
+JOSETTA SAFFIRIO
+Località Castelletto, 39 - 12065 Monforte d'Alba (CN)
+Tel: +39 0173 787278 | Email: info@josettasaffirio.com
+
+Privacy Policy: {{privacy_url}}
+Contattaci: {{contact_url}}

@@ -1,0 +1,51 @@
+# Dependencies
+/vendor/
+/node_modules/
+/composer.lock
+
+# Logs
+*.log
+/logs/
+/admin/logs/
+/debug.log
+/admin/debug.log
+
+# Configuration files with sensitive data
+/src/config-production.php
+/src/config.php
+/admin/config.php
+/stripe-config.php
+/src/secret/
+
+# Third-party libraries (should be installed via composer)
+/stripe-php/
+
+# Uploads (potentially sensitive user data)
+/uploads/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# Database dumps
+*.sql
+!database/*.sql
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# PHP specific
+*.php~
+.phpunit.result.cache
+

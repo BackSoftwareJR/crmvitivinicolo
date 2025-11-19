@@ -1,0 +1,314 @@
+/**
+ * Josetta Saffirio Design System - Experiences Page Override
+ * Adattamento dello stile della pagina esperienze al nuovo design system
+ * Version: 1.0.0
+ */
+
+/* Modifica delle variabili per allinearle al design system */
+:root {
+    --luxury-gold: #A39067;         /* Sostituito con oro Josetta Saffirio */
+    --luxury-gold-light: #BEB298;   /* Versione più chiara */
+    --luxury-gold-dark: #8A7A58;    /* Versione più scura */
+    --luxury-dark: #333333;         /* Colore testo scuro Josetta */
+    --luxury-light: #FFFFFF;        /* Bianco Josetta */
+    --luxury-cream: #EAE5D9;        /* Beige Josetta */
+    --luxury-text: #333333;         /* Testo principale Josetta */
+    --luxury-text-light: #666666;   /* Testo più leggero Josetta */
+    --luxury-border: #EAE5D9;       /* Bordi in beige Josetta */
+    --luxury-shadow: 0 20px 60px rgba(163, 144, 103, 0.15);
+    --luxury-shadow-xl: 0 30px 80px rgba(163, 144, 103, 0.25);
+    --luxury-shadow-lg: 0 15px 40px rgba(163, 144, 103, 0.2);
+}
+
+/* Hero Section con immagine di sfondo corretta */
+.experiences-luxury-hero {
+    background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.6) 0%,
+        rgba(0, 0, 0, 0.4) 100%
+    ),
+    url('../images/hero-index-esperienze.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Tipografia per allinearsi con il design system */
+.hero-luxury-title {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 4rem;
+    margin-bottom: 2rem;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    color: #FFFFFF;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.hero-luxury-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.filters-luxury-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--luxury-dark);
+}
+
+/* Bottoni e CTA */
+.hero-cta-primary {
+    background: var(--luxury-gold);
+    color: var(--luxury-light);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    padding: 1rem 2.5rem;
+    text-transform: uppercase;
+}
+
+.hero-cta-primary:hover {
+    background: var(--luxury-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.hero-cta-secondary {
+    background: transparent;
+    color: var(--luxury-light);
+    border: 1px solid var(--luxury-light);
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    padding: 1rem 2.5rem;
+    text-transform: uppercase;
+}
+
+.hero-cta-secondary:hover {
+    background: var(--luxury-light);
+    color: var(--luxury-dark);
+    transform: translateY(-2px);
+}
+
+/* Schede esperienze */
+.experience-luxury-section {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.section-content {
+    background: var(--luxury-light);
+    border: 1px solid var(--luxury-cream);
+    border-radius: 8px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--luxury-dark);
+}
+
+.section-description {
+    font-family: 'Inter', sans-serif;
+    color: var(--luxury-text);
+}
+
+.detail-label {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--luxury-text-light);
+}
+
+.detail-value {
+    font-family: 'Inter', sans-serif;
+    color: var(--luxury-text);
+}
+
+.section-number {
+    color: var(--luxury-gold);
+    font-family: 'Playfair Display', serif;
+}
+
+/* Badge */
+.badge-available {
+    background-color: var(--luxury-cream);
+    color: var(--luxury-gold);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.badge-unavailable {
+    background-color: rgba(234, 229, 217, 0.3);
+    color: var(--luxury-text-light);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Pulsanti */
+.btn-luxury-section {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+.btn-luxury-section.primary {
+    background: var(--luxury-gold);
+    color: var(--luxury-light);
+    border: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-luxury-section.primary:hover {
+    background: var(--luxury-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-luxury-section.secondary {
+    background: transparent;
+    color: var(--luxury-gold);
+    border: 1px solid var(--luxury-gold);
+}
+
+.btn-luxury-section.secondary:hover {
+    background: var(--luxury-gold);
+    color: var(--luxury-light);
+    transform: translateY(-2px);
+}
+
+/* Filtri */
+.luxury-filters-section {
+    background-color: var(--luxury-light);
+    border: 1px solid var(--luxury-cream);
+    border-radius: 8px;
+}
+
+.filters-luxury-container {
+    padding: 2rem;
+}
+
+.filter-luxury-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: var(--luxury-dark);
+}
+
+.filter-luxury-select, .filter-luxury-input {
+    font-family: 'Inter', sans-serif;
+    border: 1px solid var(--luxury-border);
+    color: var(--luxury-text);
+    border-radius: 6px;
+}
+
+.filter-luxury-select:focus, .filter-luxury-input:focus {
+    border-color: var(--luxury-gold);
+}
+
+/* Sezione prezzo */
+.price-label {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--luxury-text-light);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price-currency, .price-amount {
+    font-family: 'Playfair Display', serif;
+    color: var(--luxury-gold);
+    font-weight: 700;
+}
+
+.price-unit {
+    font-family: 'Inter', sans-serif;
+    color: var(--luxury-text-light);
+    font-size: 0.9rem;
+}
+
+/* Elementi visivi */
+.visual-main {
+    background-color: var(--luxury-cream);
+    position: relative;
+    overflow: hidden;
+}
+
+.visual-background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.visual-overlay {
+    background: linear-gradient(135deg, rgba(163, 144, 103, 0.3) 0%, rgba(163, 144, 103, 0.1) 100%);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+}
+
+.visual-content {
+    position: relative;
+    z-index: 3;
+}
+
+.accent-line {
+    background-color: var(--luxury-gold);
+}
+
+.accent-dot {
+    background-color: var(--luxury-gold);
+}
+
+/* Empty state */
+.luxury-empty-state {
+    background-color: var(--luxury-light);
+    border: 1px solid var(--luxury-cream);
+}
+
+.luxury-empty-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--luxury-dark);
+}
+
+.luxury-empty-text {
+    font-family: 'Inter', sans-serif;
+    color: var(--luxury-text-light);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-luxury-title {
+        font-size: 3.5rem;
+    }
+
+    .hero-luxury-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .hero-cta-primary, .hero-cta-secondary {
+        padding: 0.8rem 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-luxury-title {
+        font-size: 2.8rem;
+    }
+    
+    .hero-luxury-subtitle {
+        font-size: 1rem;
+    }
+    
+    .hero-cta-primary, .hero-cta-secondary {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}

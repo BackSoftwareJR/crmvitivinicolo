@@ -1,0 +1,19 @@
+WINE CLUB - JOSETTA SAFFIRIO
+
+Ciao {{user_name}},
+
+siamo lieti di darti il benvenuto nel Saffirio Wine Club.
+
+Da oggi hai il tuo posto riservato in questo spazio dedicato dove potrai vivere da protagonista il mondo Saffirio con esperienze autentiche e vantaggi esclusivi.
+
+Accedi alla tua area riservata ed esplora i vantaggi a te riservati.
+
+Accedi al Wine Club:
+{{wine_club_url}}
+
+---
+
+In caso di dubbi o domande puoi consultare le nostre FAQ ({{faq_url}}) oppure inviarci una mail a info@josettasaffirio.com
+
+Taste the time.
+Il team Saffirio

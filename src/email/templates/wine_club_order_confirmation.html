@@ -1,0 +1,99 @@
+<div style="padding:28px 22px; font-size:16px; line-height:1.75; color:#111111; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Helvetica Neue', sans-serif;">
+  <div style="margin:0 0 6px 0; font-size:12px; letter-spacing:.16em; color:#9b7a2f; text-transform:uppercase;">Wine Club - Shop</div>
+  <h2 style="margin:0 0 12px 0; font-size:24px; color:#0f0f0f; font-family:'Georgia','Times New Roman',serif; font-weight:700;">Ciao {{user_name}},</h2>
+  <p style="margin:0 0 20px 0;">grazie per il tuo acquisto nel Wine Club Shop. Il tuo ordine è stato <strong>ricevuto e confermato</strong>.</p>
+
+  <h3 style="margin:24px 0 10px 0; font-size:17px; color:#0f0f0f; font-weight:700; letter-spacing:.02em; text-transform:uppercase;">DETTAGLI ORDINE</h3>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border:1px solid #ece7db; border-radius:12px; background:#fbf9f4;">
+    <tr>
+      <td style="padding:12px 14px; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">Numero ordine</td>
+      <td style="padding:12px 14px; font-size:16px; color:#111; font-weight:600;">{{order_number}}</td>
+    </tr>
+    <tr>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">Data ordine</td>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; font-size:16px; color:#111;">{{order_date}}</td>
+    </tr>
+    <tr>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">Stato</td>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; font-size:16px; color:#111;">{{order_status}}</td>
+    </tr>
+    <tr>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">Metodo di pagamento</td>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; font-size:16px; color:#111;">{{payment_method}}</td>
+    </tr>
+    <tr>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">Totale</td>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; font-size:18px; color:#111; font-weight:600;">€ {{total_amount}}</td>
+    </tr>
+  </table>
+
+  <h3 style="margin:24px 0 10px 0; font-size:17px; color:#0f0f0f; font-weight:700; letter-spacing:.02em; text-transform:uppercase;">PRODOTTI ORDINATI</h3>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border:1px solid #ece7db; border-radius:12px; background:#fbf9f4; margin-bottom:20px;">
+    <thead>
+      <tr style="background:#f5f0e8;">
+        <th style="padding:12px 14px; text-align:left; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em; font-weight:600;">Prodotto</th>
+        <th style="padding:12px 14px; text-align:center; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em; font-weight:600;">Quantità</th>
+        <th style="padding:12px 14px; text-align:right; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em; font-weight:600;">Prezzo</th>
+        <th style="padding:12px 14px; text-align:right; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em; font-weight:600;">Totale</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{order_items}}
+    </tbody>
+  </table>
+
+  <div style="background:#fbf9f4; border:1px solid #ece7db; border-radius:12px; padding:20px; margin:20px 0;">
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+      <tr>
+        <td style="padding:8px 0; color:#6b6b6b; font-size:14px;">Subtotale:</td>
+        <td style="padding:8px 0; text-align:right; color:#111; font-size:14px; font-weight:500;">€ {{subtotal}}</td>
+      </tr>
+      {{shipping_row}}
+      {{discount_row}}
+      <tr>
+        <td style="padding:12px 0 8px 0; border-top:2px solid #ece7db; color:#111; font-size:16px; font-weight:600;">Totale:</td>
+        <td style="padding:12px 0 8px 0; border-top:2px solid #ece7db; text-align:right; color:#111; font-size:18px; font-weight:700;">€ {{total_amount}}</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3 style="margin:24px 0 10px 0; font-size:17px; color:#0f0f0f; font-weight:700; letter-spacing:.02em; text-transform:uppercase;">INFORMAZIONI SPEDIZIONE</h3>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border:1px solid #ece7db; border-radius:12px; background:#fbf9f4;">
+    <tr>
+      <td style="padding:12px 14px; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em; vertical-align:top; width:38%;">Indirizzo di spedizione</td>
+      <td style="padding:12px 14px; font-size:14px; color:#111; line-height:1.6;">{{shipping_address}}</td>
+    </tr>
+  </table>
+
+  <h3 style="margin:24px 0 10px 0; font-size:17px; color:#0f0f0f; font-weight:700; letter-spacing:.02em; text-transform:uppercase;">PROSSIMI PASSI</h3>
+
+  <p style="margin:12px 0 12px 0;">Il tuo ordine è stato confermato e verrà preparato per la spedizione.</p>
+
+  <p style="margin:12px 0 12px 0;">Riceverai un'email di notifica quando l'ordine verrà spedito, con il codice di tracciamento per seguire la consegna.</p>
+
+  <p style="margin:12px 0 12px 0;">I tempi di spedizione sono generalmente di 3-5 giorni lavorativi per l'Italia.</p>
+
+  <p style="margin:12px 0 32px 0;">Puoi visualizzare tutti i dettagli del tuo ordine e tracciare la spedizione dalla tua area personale.</p>
+
+  <div style="margin:20px 0 28px 0; text-align:center;">
+    <a href="{{my_orders_url}}" data-brand-color="{{brand_color}}" style="background-color:#C9A961; color:#ffffff; padding:12px 24px; border-radius:999px; text-decoration:none; display:inline-block; font-weight:700; letter-spacing:.04em; box-shadow:0 6px 14px rgba(201,169,97,0.25);">Visualizza i miei ordini</a>
+  </div>
+
+  <div style="height:1px; background-color:#e5e5e5; margin:28px 0;"></div>
+
+  <p style="margin:20px 0 20px 0;"><strong>Come raggiungerci:</strong> <a href="https://maps.google.com/?q=Josetta+Saffirio+Localit%C3%A0+Castelletto+39+Monforte+d%27Alba" style="color:#C9A961; text-decoration:underline;">Clicca qui</a> per la mappa e scopri il percorso.</p>
+
+  <div style="height:1px; background-color:#e5e5e5; margin:28px 0;"></div>
+
+  <p style="margin:20px 0 12px 0;"><strong>Hai qualche dubbio?</strong> Scrivici a info@josettasaffirio.com oppure consulta la sezione FAQ sul nostro sito.</p>
+
+  <div style="height:1px; background-color:#e5e5e5; margin:28px 0;"></div>
+
+  <p style="margin:18px 0 2px 0; color:#5a5a5a; font-style:italic;">Taste the time.</p>
+  <p style="margin:0 0 4px 0;">A presto.</p>
+  <p style="margin:0;">Il team Saffirio</p>
+</div>
+

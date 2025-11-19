@@ -1,0 +1,28 @@
+REMINDER EMAIL
+Subject: See you tomorrow – Cantina Saffirio
+
+Hi {{user_name}},
+
+your experience at our winery is tomorrow. Here are a few quick reminders:
+
+- {{event_title}}
+- {{booking_date}}
+- {{event_time}}
+- {{guests_count}} people
+
+We invite you to be punctual, arriving at the arranged time, so we can devote all the time and attention you deserve and you can enjoy the experience to the full.
+Please remember that, if you arrive more than 30 minutes late, we may be unable to guarantee the experience as planned.
+
+If you have a problem, you can write to us at {{contact_email}} or call us on {{contact_phone}}.
+
+- While pets are welcome, they are not allowed into the cellar for health and hygiene reasons.
+- If you have booked an outdoor experience, please remember to bring a spare pair of shoes and wear comfortable clothing.
+
+If you have any questions or special needs, please don’t hesitate to contact us.
+
+Taste the time.
+See you tomorrow. The Saffirio team
+
+Directions: {{map_url}}
+Manage booking: {{manage_url}}
+

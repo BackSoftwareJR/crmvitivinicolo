@@ -1,0 +1,26 @@
+MAIL DI REMINDER
+Oggetto: Ci vediamo domani – Cantina Saffirio
+
+Ciao {{user_name}},
+
+manca ormai pochissimo alla tua esperienza presso la nostra cantina.
+Ecco un breve promemoria per te:
+
+- {{event_title}}
+- {{booking_date}}
+- {{event_time}}
+- {{guests_count}} persone
+
+Ti invitiamo a rispettare l’orario concordato per permetterti di vivere a pieno l’esperienza dedicandoti il giusto tempo e la cura che meriti.
+Ti ricordiamo che, in caso di ritardo superiore ai 30 minuti, potremmo non riuscire a garantire lo svolgimento dell’esperienza come previsto.
+
+Se dovessi avere imprevisti, puoi scriverci a {{contact_email}} o chiamarci al numero {{contact_phone}}.
+
+- Gli animali sono i benvenuti, ma per motivi igienico–sanitari non possono accedere alla cantina.
+- Se hai prenotato un’esperienza in esterno ti ricordiamo le scarpe di ricambio e un abbigliamento comodo.
+
+Se hai domande o esigenze particolari, non esitare a contattarci.
+
+Taste the time.
+Ti aspettiamo, a domani
+

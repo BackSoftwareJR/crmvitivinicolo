@@ -1,0 +1,13 @@
+# Custom error pages per la cartella public
+ErrorDocument 404 /public/404.php
+ErrorDocument 500 /public/500.php
+
+# Protezione file sensibili
+<Files ~ "^\.">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Disabilita directory browsing
+Options -Indexes
+

@@ -1,0 +1,39 @@
+{{i18n_title}} - Josetta Saffirio
+
+{{i18n_hi}} {{user_name}},
+
+{{i18n_opening}}
+
+{{i18n_current_details}}:
+- {{i18n_experience}}: {{experience_title}}
+- {{i18n_current_date}}: {{current_booking_date}} {{current_booking_time}}
+- {{i18n_current_guests}}: {{current_guests_count}}
+- {{i18n_request_type}}: {{request_type_label}}
+
+{{#has_changes}}
+{{i18n_changes_applied}}:
+{{#new_booking_date}}
+- {{i18n_new_date}}: {{new_booking_date}} {{new_booking_time}}
+{{/new_booking_date}}
+{{#new_guests_count}}
+- {{i18n_new_guests}}: {{new_guests_count}}
+{{/new_guests_count}}
+{{/has_changes}}
+
+{{i18n_confirmation_message}}
+
+{{i18n_manage_booking}}: {{manage_url}}
+
+{{i18n_closing}}
+
+{{i18n_contact}} info@josettasaffirio.com
+
+{{i18n_tagline}}
+{{i18n_team}}
+
+---
+Josetta Saffirio
+Località Castelletto, 39
+12065 Monforte D'Alba (CN)
+Tel: +39 0173 787278
+Email: info@josettasaffirio.com

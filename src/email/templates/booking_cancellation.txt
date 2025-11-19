@@ -1,0 +1,39 @@
+{{email_subject}}
+
+{{greeting}} {{guest_name}} {{guest_surname}},
+
+{{cancellation_message}}
+
+{{booking_details_title}}:
+- {{booking_number_label}}: {{booking_number}}
+- {{event_label}}: {{event_title}}
+- {{date_label}}: {{formatted_date}}
+- {{time_label}}: {{booking_time}}
+- {{location_label}}: {{location}}
+- {{guests_label}}: {{guests_count}} {{guests_text}}
+- {{amount_label}}: € {{total_amount}}
+
+{{cancellation_reason_title}}:
+{{cancellation_reason}}
+
+{{#show_refund_info}}
+{{refund_info_title}}:
+{{refund_message}}
+{{#refund_amount}}
+{{refund_amount_label}}: € {{refund_amount}}
+{{/refund_amount}}
+{{/show_refund_info}}
+
+{{contact_title}}:
+{{contact_message}}
+
+Email: info@josettasaffirio.com
+
+{{closing_message}}
+
+{{i18n_soon}},
+{{signature}}
+
+---
+{{footer_message}}
+{{automatic_email_notice}}

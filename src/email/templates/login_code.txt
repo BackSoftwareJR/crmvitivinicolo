@@ -1,0 +1,16 @@
+IL TUO CODICE DI ACCESSO
+
+{{#user_name}}
+Ciao {{user_name}},
+
+{{/user_name}}
+Ecco il tuo codice di accesso temporaneo per {{site_name}}.
+
+Codice: {{login_code}}
+
+Il codice scade tra {{code_expiry_minutes}} minuti.
+
+Se non hai richiesto tu questo codice, puoi ignorare questa email.
+
+Taste the time
+Il team Saffirio

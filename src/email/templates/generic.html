@@ -1,0 +1,75 @@
+<div style="padding:28px 22px; font-size:16px; line-height:1.75; color:#111111; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Helvetica Neue', sans-serif;">
+  {{#payment_link}}
+  <div style="margin:0 0 6px 0; font-size:18px; letter-spacing:.16em; color:#9b7a2f; text-transform:uppercase; font-weight:700;">LINK DI PAGAMENTO</div>
+  <div style="height:1px; background:linear-gradient(90deg, rgba(201,169,97,0.85) 0%, rgba(201,169,97,0.25) 60%, rgba(201,169,97,0) 100%); margin:14px 0 22px 0;"></div>
+
+  {{#user_name}}
+  <p style="margin:0 0 16px 0;">Ciao {{user_name}},</p>
+  {{/user_name}}
+
+  <p style="margin:0 0 20px 0;">È arrivato il momento di rinnovare il tuo abbonamento e continuare a vivere con noi esperienze uniche.</p>
+
+  <p style="margin:0 0 20px 0;">Ti inviamo il link per completare il pagamento del tuo abbonamento.</p>
+
+  <h3 style="margin:24px 0 10px 0; font-size:17px; color:#0f0f0f; font-weight:700; letter-spacing:.02em; text-transform:uppercase;">DETTAGLI ABBONAMENTO</h3>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border:1px solid #ece7db; border-radius:12px; background:#fbf9f4;">
+    {{#subscription_number}}
+    <tr>
+      <td style="padding:12px 14px; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">Numero Abbonamento</td>
+      <td style="padding:12px 14px; font-size:16px; color:#111;">{{subscription_number}}</td>
+    </tr>
+    {{/subscription_number}}
+    {{#subscription_type}}
+    <tr>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">Tipo</td>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; font-size:16px; color:#111;">{{subscription_type}}</td>
+    </tr>
+    {{/subscription_type}}
+    {{#amount}}
+    <tr>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">Importo</td>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; font-size:16px; color:#111;">€ {{amount}}</td>
+    </tr>
+    {{/amount}}
+    {{#expiry_date}}
+    <tr>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; width:38%; color:#6b6b6b; font-size:13px; text-transform:uppercase; letter-spacing:.06em;">Link valido fino al</td>
+      <td style="padding:12px 14px; border-top:1px solid #efeae0; font-size:16px; color:#111;">{{expiry_date}}</td>
+    </tr>
+    {{/expiry_date}}
+  </table>
+
+  <div style="margin:28px 0; text-align:center;">
+    <a href="{{payment_link}}" data-brand-color="{{brand_color}}" style="background-color:#C9A961; color:#ffffff; padding:12px 24px; border-radius:999px; text-decoration:none; display:inline-block; font-weight:700; letter-spacing:.04em; box-shadow:0 6px 14px rgba(201,169,97,0.25);">Completa il Pagamento</a>
+  </div>
+
+  <p style="margin:16px 0 8px 0; font-size:14px; color:#6b6b6b; text-align:center;">Se il pulsante non funziona, copia e apri questo link per completare direttamente il pagamento:</p>
+  <p style="margin:0 0 32px 0; font-size:13px; color:#9b7a2f; word-break:break-all; text-align:center; padding:12px; background:#fbf9f4; border:1px solid #ece7db; border-radius:8px;">{{payment_link}}</p>
+
+  <div style="height:1px; background-color:#e5e5e5; margin:32px 0;"></div>
+
+  <p style="margin:32px 0 12px 0;">Gestisci il tuo abbonamento dalla tua area personale: puoi visualizzare lo storico dei pagamenti, le informazioni del tuo abbonamento e molto altro.</p>
+
+  {{#manage_url}}
+  <div style="margin:20px 0 28px 0; text-align:center;">
+    <a href="{{manage_url}}" data-brand-color="{{brand_color}}" style="background-color:#C9A961; color:#ffffff; padding:12px 24px; border-radius:999px; text-decoration:none; display:inline-block; font-weight:700; letter-spacing:.04em; box-shadow:0 6px 14px rgba(201,169,97,0.25);">Accedi alla tua area personale</a>
+  </div>
+  {{/manage_url}}
+
+  <div style="height:1px; background-color:#e5e5e5; margin:28px 0;"></div>
+
+  <p style="margin:20px 0 12px 0;">Per modifiche sull'abbonamento, annullamento o altre richieste, scrivici a <a href="mailto:info@josettasaffirio.com" style="color:#C9A961; text-decoration:underline;">info@josettasaffirio.com</a>.</p>
+
+  <div style="height:1px; background-color:#e5e5e5; margin:28px 0;"></div>
+
+  <p style="margin:20px 0 12px 0;"><strong>Hai qualche dubbio?</strong> Scrivici a <a href="mailto:info@josettasaffirio.com" style="color:#C9A961; text-decoration:underline;">info@josettasaffirio.com</a> oppure consulta la sezione FAQ nella pagina del tuo abbonamento.</p>
+
+  <div style="height:1px; background-color:#e5e5e5; margin:28px 0;"></div>
+
+  <p style="margin:20px 0 16px 0;">Grazie per aver scelto di vivere con noi esperienze uniche.</p>
+
+  <p style="margin:18px 0 2px 0; color:#5a5a5a; font-style:italic;">Taste the time</p>
+  <p style="margin:0;">Il team Saffirio</p>
+  {{/payment_link}}
+</div>

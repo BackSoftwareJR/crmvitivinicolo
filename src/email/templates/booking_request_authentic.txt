@@ -1,0 +1,28 @@
+RICHIESTA DI PRENOTAZIONE
+Oggetto: Abbiamo ricevuto la tua richiesta di prenotazione – Cantina Saffirio
+
+Ciao {{user_name}},
+grazie per aver scelto di vivere con noi la tua esperienza nelle Langhe.
+
+Abbiamo ricevuto la tua richiesta e stiamo verificando la disponibilità per garantirti la miglior accoglienza con la pazienza e la dedizione che ci contraddistinguono per farti vivere l’esperienza assaporando la bellezza del tempo senza fretta.
+Ti chiediamo di attendere la nostra seconda email: solo con quella la tua esperienza sarà confermata ufficialmente.
+Procederai al pagamento in cantina il giorno stesso dell’esperienza.
+
+I dettagli della tua richiesta
+- Luogo: Cantina Saffirio, {{event_location}}
+- Esperienza: {{experience_title}}
+- Data: {{booking_date}}
+- Orario: {{booking_time}}
+- Numero di persone: {{guests_count}}
+- Lingua: {{language}}
+- Messaggi: {{special_requests}}
+
+Puoi gestire la tua richiesta dalla tua area personale:
+{{manage_url}}
+
+Non vediamo l’ora di accoglierti per condividere insieme l’infinita bellezza delle Langhe e la storia di vini straordinari, immersi nel ritmo lento della natura.
+
+A presto
+Taste the time.
+Il team Saffirio
+

@@ -1,0 +1,70 @@
+# Protezione Sistema Email - Josetta Saffirio CRM
+# Blocca accesso diretto a file sensibili
+
+# Blocca accesso a tutti i file PHP tranne quelli di test specifici
+<FilesMatch "\.php$">
+    Order Deny,Allow
+    Deny from all
+    # Permetti solo i file di test specifici
+    <Files "test_simple.php">
+        Allow from all
+    </Files>
+    <Files "test_direct_email.php">
+        Allow from all
+    </Files>
+    <Files "send_welcome_web.php">
+        Allow from all
+    </Files>
+    <Files "integration_example.php">
+        Allow from all
+    </Files>
+</FilesMatch>
+
+# Blocca accesso a directory sensibili
+<DirectoryMatch "^/.*/(config|logs|backup|templates|libraries)/">
+    Order Deny,Allow
+    Deny from all
+</DirectoryMatch>
+
+# Blocca accesso a file di configurazione
+<FilesMatch "\.(config|ini|json|log|bak|backup)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Blocca accesso a file di sistema
+<FilesMatch "^(composer\.json|composer\.lock|README\.md|\.htaccess)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Headers di sicurezza
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Disabilita directory browsing
+Options -Indexes
+
+# Blocca accesso a file nascosti
+<FilesMatch "^\.">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Rate limiting per prevenire abuso
+<IfModule mod_ratelimit.c>
+    <Location "/src/email/">
+        SetOutputFilter RATE_LIMIT
+        SetEnv rate-limit 10
+    </Location>
+</IfModule>
+
+# Blocca accesso a file temporanei
+<FilesMatch "\.(tmp|temp|swp|swo)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch> 

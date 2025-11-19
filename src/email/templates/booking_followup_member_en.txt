@@ -1,0 +1,32 @@
+THANK YOU FOR YOUR VISIT
+
+Hi {{user_name}},
+
+we are grateful to have met you and spent time together.
+
+With the hope that the experience was a moment of true connection with the spirit of the winery, we thank you for being part of the Saffirio Wine Club family.
+
+---
+
+A BOND THAT CONTINUES
+
+Your membership in the Saffirio Wine Club makes you part of an exclusive community that shares a passion for our wines and the Langhe territory.
+
+As always, you can count on:
+
+• exclusive benefits on purchases
+• priority access to rare vintages
+• dedicated experiences for members
+• your personal sommelier always at your service
+
+We look forward to welcoming you again for new experiences together.
+
+---
+
+Thank you for choosing us.
+
+Taste the time
+The Saffirio team
+
+{{i18n_contact}} info@josettasaffirio.com
+

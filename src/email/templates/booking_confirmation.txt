@@ -1,0 +1,29 @@
+{{i18n_subject}}
+
+{{i18n_hi}} {{user_name}},
+{{i18n_opening}}
+
+{{i18n_details_title}}:
+- {{i18n_experience}}: {{event_title}}
+- {{i18n_date}}: {{booking_date}}
+- {{i18n_time}}: {{event_time}}
+- Luogo: {{event_location}}
+- {{i18n_people}}: {{guests_count}}
+- {{i18n_total}}: €{{total_amount}}
+
+{{i18n_info_title}}:
+- {{i18n_info_1}}
+- {{i18n_info_2}}
+- {{i18n_info_3}}
+- {{i18n_info_4}}
+- {{i18n_payment}}
+
+{{i18n_directions}} {{i18n_map_cta}}: {{map_url}}
+
+{{i18n_manage}} {{manage_url}}
+
+{{i18n_closing}}
+{{i18n_soon}}
+{{i18n_tagline}}
+{{i18n_team}}
+            

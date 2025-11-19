@@ -1,0 +1,392 @@
+/**
+ * Adotta un Filare Section Styles
+ * Enhanced immersive experience with advanced animations
+ */
+
+.adotta-section {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    padding: 10rem 0;
+    background-color: #0a0a0a;
+    color: #fff;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.adotta-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Background image with parallax effect */
+.adotta-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('../images/adotta-filere.avif');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0;
+    z-index: 1;
+    animation: fadeInBackground 2s ease-out forwards;
+    transform: scale(1.05);
+    transition: transform 10s ease-out;
+}
+
+.adotta-section:hover .adotta-bg {
+    transform: scale(1.0);
+}
+
+@keyframes fadeInBackground {
+    0% { opacity: 0; }
+    100% { opacity: 0.8; }
+}
+
+/* Dark overlay with enhanced gradient */
+.adotta-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6));
+    z-index: 1;
+    animation: enhanceContrast 3s ease-out forwards;
+}
+
+@keyframes enhanceContrast {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.adotta-content {
+    max-width: 900px;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+    opacity: 0;
+    animation: contentReveal 1.5s ease-out 0.5s forwards;
+}
+
+@keyframes contentReveal {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.adotta-title {
+    font-family: var(--font-primary);
+    font-size: 3.5rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: titleReveal 1.5s cubic-bezier(0.19, 1, 0.22, 1) 0.8s forwards;
+    will-change: transform, opacity;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    max-width: 800px;
+}
+
+@keyframes titleReveal {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.adotta-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.9), transparent);
+    animation: lineExpand 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) 1.5s forwards;
+    will-change: width;
+}
+
+@keyframes lineExpand {
+    from { width: 0; }
+    to { width: 120px; }
+}
+
+.adotta-description {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    margin-bottom: 4rem;
+    font-weight: 300;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: descReveal 1.5s ease-out 1.2s forwards;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+@keyframes descReveal {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.adotta-benefits {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 4rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: benefitsReveal 1.5s ease-out 1.5s forwards;
+}
+
+@keyframes benefitsReveal {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.adotta-benefits-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 3.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.adotta-benefits-list li {
+    display: flex;
+    align-items: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-left: 30px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.adotta-benefits-list li:hover {
+    transform: translateX(5px);
+}
+
+.adotta-benefits-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.3rem;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.adotta-benefits-list li:hover::before {
+    transform: scale(1.2);
+    color: rgba(255, 255, 255, 1);
+}
+
+.adotta-steps {
+    display: flex;
+    justify-content: space-between;
+    margin: 5rem 0;
+    width: 100%;
+    max-width: 1200px;
+    flex-wrap: wrap;
+    perspective: 1000px;
+}
+
+.adotta-step {
+    flex: 1;
+    min-width: 250px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    margin: 0 0.5rem 1rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.5s ease;
+    transform-style: preserve-3d;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.adotta-step:hover {
+    transform: translateY(-10px) rotateX(5deg);
+    border-color: rgba(212, 175, 55, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(212, 175, 55, 0.1);
+}
+
+.adotta-step-number {
+    font-family: var(--font-primary);
+    font-size: 4rem;
+    color: rgba(212, 175, 55, 0.7);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    transition: all 0.5s ease;
+    display: inline-block;
+}
+
+.adotta-step:hover .adotta-step-number {
+    color: rgba(212, 175, 55, 0.9);
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    transform: scale(1.1);
+}
+
+.adotta-step-title {
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    position: relative;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.adotta-step:hover .adotta-step-title {
+    color: rgba(212, 175, 55, 0.9);
+}
+
+.adotta-step-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 1px;
+    background-color: rgba(212, 175, 55, 0.7);
+    transition: all 0.5s ease;
+}
+
+.adotta-step:hover .adotta-step-title::after {
+    width: 80%;
+}
+
+.adotta-step-description {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.adotta-step:hover .adotta-step-description {
+    color: rgba(255, 255, 255, 1);
+}
+
+.adotta-button {
+    display: inline-block;
+    padding: 1.3rem 3rem;
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 1rem;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: buttonReveal 1.5s ease-out 2s forwards;
+}
+
+@keyframes buttonReveal {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.adotta-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 1);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    letter-spacing: 3px;
+}
+
+.adotta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: all 0.6s ease;
+    z-index: -1;
+}
+
+.adotta-button:hover::before {
+    left: 100%;
+}
+
+/* Responsive styles */
+@media (max-width: 992px) {
+    .adotta-title {
+        font-size: 3rem;
+    }
+    
+    .adotta-description {
+        font-size: 1.2rem;
+    }
+    
+    .adotta-steps {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .adotta-step {
+        width: 100%;
+        max-width: 500px;
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .adotta-title {
+        font-size: 2.5rem;
+    }
+    
+    .adotta-description {
+        font-size: 1.1rem;
+    }
+    
+    .adotta-benefits-list {
+        flex-direction: column;
+        align-items: center;
+    }
+}

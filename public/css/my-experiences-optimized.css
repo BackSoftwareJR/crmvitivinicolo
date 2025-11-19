@@ -1,0 +1,647 @@
+/**
+ * My Experiences Page - Optimized Layout
+ * 4 colonne su desktop, layout compatto su mobile
+ * Version: 1.0.1 - ULTRA SPECIFICO per override CSS originale
+ */
+
+/* OVERRIDE PRIORITARIO - Applicato a tutti i breakpoint */
+.luxury-stats,
+.stats-luxury-grid,
+.luxury-stat-card,
+.luxury-filters,
+.luxury-filters-form,
+.section-luxury-header {
+    /* Forza il nostro CSS sopra quello originale */
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* DESKTOP: 4 COLONNE */
+@media (min-width: 1025px) {
+    
+    /* KPI e Filtri più compatti anche su desktop */
+    .luxury-stats {
+        padding: 2rem 0 !important;
+    }
+    
+    .stats-luxury-grid {
+        max-width: 800px;
+        gap: 2rem;
+    }
+    
+    .luxury-stat-card {
+        padding: 2rem 1.5rem !important;
+        border-radius: 16px !important;
+    }
+    
+    .luxury-filters {
+        padding: 1.5rem !important;
+        border-radius: 16px !important;
+    }
+    
+    .luxury-filters-form {
+        gap: 1.5rem !important;
+    }
+    
+    /* Griglia principale a 4 colonne */
+    .luxury-experiences-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 1.25rem !important;
+        margin-top: 2rem !important;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    /* Card più compatte per 4 colonne */
+    .luxury-experience-card {
+        background: white;
+        border-radius: 12px !important;
+        overflow: hidden;
+        box-shadow: 0 3px 15px rgba(201, 169, 97, 0.08) !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        border: 1px solid rgba(201, 169, 97, 0.15);
+        height: fit-content;
+    }
+    
+    .luxury-experience-card:hover {
+        transform: translateY(-4px) !important;
+        box-shadow: 0 8px 25px rgba(201, 169, 97, 0.15) !important;
+        border-color: rgba(201, 169, 97, 0.25);
+    }
+    
+    /* Immagine header più piccola */
+    .luxury-card-image {
+        height: 80px !important;
+        background: linear-gradient(135deg, var(--luxury-cream), #f8f9fa);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 2px solid var(--luxury-gold);
+    }
+    
+    .luxury-card-image::after {
+        content: '';
+        width: 30px !important;
+        height: 30px !important;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23C9A961'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.168 18.477 18.582 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'/%3E%3C/svg%3E") center/cover;
+        opacity: 0.6;
+        z-index: 1;
+    }
+    
+    /* Badge più piccolo */
+    .card-status-badge {
+        position: absolute;
+        top: 0.5rem !important;
+        right: 0.5rem !important;
+        z-index: 2;
+        padding: 0.25rem 0.5rem !important;
+        border-radius: 8px !important;
+        font-size: 0.6rem !important;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    
+    /* Contenuto più compatto */
+    .luxury-card-content {
+        padding: 1.25rem !important;
+    }
+    
+    /* Header compatto */
+    .luxury-card-header {
+        margin-bottom: 1rem !important;
+    }
+    
+    .luxury-experience-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem !important;
+        font-weight: 600;
+        color: var(--luxury-text);
+        margin-bottom: 0.25rem !important;
+        line-height: 1.2 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .luxury-experience-type {
+        color: var(--luxury-gold);
+        font-size: 0.7rem !important;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Dettagli in griglia 2x3 compatta */
+    .luxury-experience-details {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.5rem !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .luxury-detail-item {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.25rem !important;
+        padding: 0.5rem !important;
+        background: var(--luxury-cream);
+        border-radius: 8px !important;
+        border: 1px solid rgba(201, 169, 97, 0.2);
+        text-align: left !important;
+    }
+    
+    /* Nascondi le icone per risparmiare spazio */
+    .luxury-detail-icon {
+        display: none !important;
+    }
+    
+    .luxury-detail-content {
+        flex: 1;
+        width: 100%;
+    }
+    
+    .luxury-detail-label {
+        font-size: 0.65rem !important;
+        color: var(--luxury-text-light);
+        margin-bottom: 0.1rem !important;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .luxury-detail-value {
+        font-size: 0.75rem !important;
+        color: var(--luxury-text);
+        font-weight: 600;
+        line-height: 1.1;
+    }
+    
+    /* Azioni compatte */
+    .luxury-card-actions {
+        display: flex !important;
+        gap: 0 !important;
+        padding-top: 1rem !important;
+        border-top: 1px solid rgba(201, 169, 97, 0.15);
+    }
+    
+    .luxury-btn {
+        flex: 1;
+        padding: 0.6rem 0.75rem !important;
+        border-radius: 8px !important;
+        font-weight: 600;
+        font-size: 0.7rem !important;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: none;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .luxury-btn-primary {
+        background: var(--luxury-gold);
+        color: var(--luxury-dark);
+        box-shadow: 0 3px 8px rgba(201, 169, 97, 0.3);
+    }
+    
+    .luxury-btn-primary:hover {
+        background: var(--luxury-gold-dark);
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(201, 169, 97, 0.4);
+    }
+    
+    /* Responsive dentro desktop */
+    @media (max-width: 1400px) and (min-width: 1025px) {
+        .luxury-experiences-grid {
+            grid-template-columns: repeat(3, 1fr) !important;
+            max-width: 1200px;
+        }
+    }
+    
+    @media (max-width: 1200px) and (min-width: 1025px) {
+        .luxury-experiences-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            max-width: 900px;
+        }
+    }
+}
+
+/* MOBILE: LAYOUT ULTRA COMPATTO - OVERRIDE FORZATO */
+@media screen and (max-width: 1024px) {
+    
+    /* Riduci drasticamente l'hero section */
+    .experiences-hero {
+        height: 35vh !important;
+        min-height: 250px !important;
+    }
+    
+    .hero-title {
+        font-size: 1.3rem !important;
+        font-weight: 200 !important;
+        text-shadow: none !important;
+        margin-bottom: 0.75rem !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem !important;
+        margin-bottom: 1.5rem !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .hero-cta {
+        padding: 0.75rem 1.5rem !important;
+        font-size: 0.9rem !important;
+    }
+    
+    /* Statistiche MINI - altezza fissa 60px */
+    .luxury-stats {
+        padding: 1rem 0 !important;
+        max-height: 80px !important;
+    }
+    
+    .stats-luxury-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.5rem !important;
+        max-height: 60px !important;
+    }
+    
+    .luxury-stat-card {
+        padding: 0.5rem !important;
+        border-radius: 8px !important;
+        min-height: 60px !important;
+        max-height: 60px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    
+    .luxury-stat-card::before {
+        display: none !important;
+    }
+    
+    .luxury-stat-number {
+        font-size: 1.5rem !important;
+        margin-bottom: 0.1rem !important;
+        line-height: 1 !important;
+    }
+    
+    .luxury-stat-label {
+        font-size: 0.6rem !important;
+        line-height: 1 !important;
+        text-align: center !important;
+    }
+    
+    /* Sezione principale più compatta */
+    .experiences-luxury-section {
+        padding: 1rem 0 !important;
+    }
+    
+    /* ALTEZZA TOTALE KPI + FILTRI + HEADER = MAX 250px */
+    
+    /* Combinazione: KPI (80px) + Filtri (60px) + Header (110px) = 250px */
+    
+    /* Header sezione ULTRA compatto - max 90px */
+    .section-luxury-header {
+        margin-bottom: 1rem !important;
+        max-height: 90px !important;
+        overflow: hidden !important;
+    }
+    
+    .section-luxury-title {
+        font-size: 1.5rem !important;
+        margin-bottom: 0.25rem !important;
+        line-height: 1.2 !important;
+    }
+    
+    .section-luxury-subtitle {
+        font-size: 0.85rem !important;
+        line-height: 1.2 !important;
+        margin: 0 !important;
+    }
+    
+    /* Filtri MINI - altezza fissa 60px */
+    .luxury-filters {
+        padding: 0.5rem !important;
+        margin: 0.75rem 0 !important;
+        border-radius: 8px !important;
+        min-height: 60px !important;
+        max-height: 60px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    
+    .luxury-filters-form {
+        flex-direction: row !important;
+        gap: 0.5rem !important;
+        width: 100% !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+    
+    .luxury-filter-group {
+        flex: 1 !important;
+        min-width: 0 !important;
+    }
+    
+    .luxury-filter-label {
+        display: none !important; /* Nascondi le label per risparmiare spazio */
+    }
+    
+    .luxury-filter-select {
+        padding: 0.4rem 0.5rem !important;
+        font-size: 0.7rem !important;
+        border-radius: 6px !important;
+        width: 100% !important;
+        height: 40px !important;
+        border: 1px solid rgba(201, 169, 97, 0.3) !important;
+    }
+    
+    .luxury-btn {
+        padding: 0.4rem 0.75rem !important;
+        font-size: 0.65rem !important;
+        border-radius: 6px !important;
+        height: 40px !important;
+        flex-shrink: 0 !important;
+        min-width: 80px !important;
+        white-space: nowrap !important;
+    }
+    
+    /* Griglia mobile: 2 colonne molto compatte */
+    .luxury-experiences-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.75rem !important;
+        margin-top: 1rem !important;
+    }
+    
+    /* Card ultra compatte */
+    .luxury-experience-card {
+        background: white;
+        border-radius: 10px !important;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(201, 169, 97, 0.08) !important;
+        border: 1px solid rgba(201, 169, 97, 0.15);
+        height: fit-content;
+    }
+    
+    /* Header immagine minimo */
+    .luxury-card-image {
+        height: 50px !important;
+        border-bottom: 1px solid var(--luxury-gold) !important;
+    }
+    
+    .luxury-card-image::after {
+        width: 20px !important;
+        height: 20px !important;
+    }
+    
+    .card-status-badge {
+        top: 0.25rem !important;
+        right: 0.25rem !important;
+        padding: 0.15rem 0.35rem !important;
+        border-radius: 4px !important;
+        font-size: 0.55rem !important;
+    }
+    
+    /* Contenuto ultra compatto */
+    .luxury-card-content {
+        padding: 0.75rem !important;
+    }
+    
+    .luxury-card-header {
+        margin-bottom: 0.5rem !important;
+    }
+    
+    .luxury-experience-title {
+        font-size: 0.85rem !important;
+        margin-bottom: 0.15rem !important;
+        line-height: 1.1 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .luxury-experience-type {
+        font-size: 0.6rem !important;
+    }
+    
+    /* Dettagli: solo i 3 più importanti */
+    .luxury-experience-details {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 0.35rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+    
+    /* Nascondi alcuni dettagli su mobile per risparmiare spazio */
+    .luxury-detail-item:nth-child(n+4) {
+        display: none !important;
+    }
+    
+    .luxury-detail-item {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        padding: 0.35rem !important;
+        background: var(--luxury-cream);
+        border-radius: 6px !important;
+        border: 1px solid rgba(201, 169, 97, 0.15);
+    }
+    
+    /* Mostra le icone su mobile per compattezza */
+    .luxury-detail-icon {
+        display: flex !important;
+        width: 14px !important;
+        height: 14px !important;
+        flex-shrink: 0;
+    }
+    
+    .luxury-detail-icon svg {
+        width: 12px !important;
+        height: 12px !important;
+    }
+    
+    .luxury-detail-content {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .luxury-detail-label {
+        font-size: 0.55rem !important;
+        margin-bottom: 0.05rem !important;
+        display: none; /* Nascondi label per risparmiare spazio */
+    }
+    
+    .luxury-detail-value {
+        font-size: 0.65rem !important;
+        line-height: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    /* Azioni minime */
+    .luxury-card-actions {
+        padding-top: 0.5rem !important;
+        border-top: 1px solid rgba(201, 169, 97, 0.1);
+    }
+    
+    .luxury-btn {
+        padding: 0.4rem 0.5rem !important;
+        font-size: 0.6rem !important;
+        border-radius: 6px !important;
+    }
+    
+    /* Container con padding ridotto */
+    .container {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+}
+
+/* OVERRIDE SPECIFICO PER 768px - Forza le nostre regole */
+@media screen and (max-width: 768px) {
+    
+    /* FORZA le statistiche compatte - override luxury-experiences.css */
+    .luxury-stats {
+        padding: 1rem 0 !important;
+        max-height: 80px !important;
+    }
+    
+    .stats-luxury-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.5rem !important;
+        max-height: 60px !important;
+    }
+    
+    .luxury-stat-card {
+        padding: 0.5rem !important;
+        border-radius: 8px !important;
+        min-height: 60px !important;
+        max-height: 60px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    
+    .luxury-stat-number {
+        font-size: 1.5rem !important;
+        margin-bottom: 0.1rem !important;
+        line-height: 1 !important;
+    }
+    
+    .luxury-stat-label {
+        font-size: 0.6rem !important;
+        line-height: 1 !important;
+        text-align: center !important;
+    }
+    
+    /* FORZA i filtri orizzontali - override luxury-experiences.css */
+    .luxury-filters {
+        padding: 0.5rem !important;
+        margin: 0.75rem 0 !important;
+        border-radius: 8px !important;
+        min-height: 60px !important;
+        max-height: 60px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    
+    .luxury-filters-form {
+        flex-direction: row !important;
+        gap: 0.5rem !important;
+        width: 100% !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+    
+    .luxury-filter-group {
+        flex: 1 !important;
+        min-width: 0 !important;
+    }
+    
+    .luxury-filter-select {
+        padding: 0.4rem 0.5rem !important;
+        font-size: 0.7rem !important;
+        border-radius: 6px !important;
+        width: 100% !important;
+        height: 40px !important;
+        border: 1px solid rgba(201, 169, 97, 0.3) !important;
+    }
+    
+    /* FORZA header compatto */
+    .section-luxury-header {
+        margin-bottom: 1rem !important;
+        max-height: 90px !important;
+        overflow: hidden !important;
+    }
+    
+    .section-luxury-title {
+        font-size: 1.5rem !important;
+        margin-bottom: 0.25rem !important;
+        line-height: 1.2 !important;
+    }
+    
+    .section-luxury-subtitle {
+        font-size: 0.85rem !important;
+        line-height: 1.2 !important;
+        margin: 0 !important;
+    }
+}
+
+/* MOBILE EXTRA SMALL: 1 colonna se necessario */
+@media (max-width: 400px) {
+    .luxury-experiences-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.5rem !important;
+    }
+    
+    .luxury-experience-card {
+        margin: 0 !important;
+    }
+    
+    .stats-luxury-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* TABLET: Layout intermedio */
+@media (max-width: 1024px) and (min-width: 601px) {
+    .luxury-experiences-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1rem !important;
+    }
+    
+    .luxury-card-content {
+        padding: 1rem !important;
+    }
+    
+    .luxury-experience-title {
+        font-size: 0.95rem !important;
+    }
+    
+    .luxury-card-image {
+        height: 60px !important;
+    }
+}

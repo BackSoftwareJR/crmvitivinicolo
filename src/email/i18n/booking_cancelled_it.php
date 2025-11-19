@@ -1,0 +1,31 @@
+<?php
+return [
+    'email_subject' => 'Prenotazione Annullata - Cantina Josetta Saffirio',
+    'greeting' => 'Gentile',
+    'cancellation_alert_title' => 'Prenotazione Annullata',
+    'cancellation_alert_message' => 'La tua prenotazione è stata annullata dal nostro staff.',
+    'cancellation_message' => 'Ci dispiace informarti che la tua prenotazione è stata annullata. Di seguito trovi tutti i dettagli della prenotazione annullata.',
+    'booking_details_title' => 'Dettagli Prenotazione Annullata',
+    'booking_number_label' => 'Numero Prenotazione',
+    'event_label' => 'Esperienza',
+    'date_label' => 'Data',
+    'time_label' => 'Orario',
+    'location_label' => 'Luogo',
+    'guests_label' => 'Ospiti',
+    'guests_text' => 'persone',
+    'amount_label' => 'Importo',
+    'cancellation_reason_title' => 'Motivo dell\'Annullamento',
+    'refund_info_title' => 'Informazioni Rimborso',
+    'refund_message_not_required' => 'Non è previsto alcun rimborso per questa prenotazione.',
+    'refund_message_pending' => 'Il rimborso è in elaborazione e sarà processato nei prossimi giorni lavorativi.',
+    'refund_message_completed' => 'Il rimborso è stato completato e dovrebbe apparire sul tuo metodo di pagamento entro 5-10 giorni lavorativi.',
+    'refund_amount_label' => 'Importo Rimborso',
+    'contact_title' => 'Hai Domande?',
+    'contact_message' => 'Se hai domande riguardo a questo annullamento, non esitare a contattarci:',
+    'phone_label' => 'Telefono',
+    'closing_message' => 'Ci scusiamo per l\'inconveniente e speriamo di poterti accogliere in futuro presso la nostra cantina.',
+    'signature' => 'Il team Saffirio',
+    'footer_message' => 'Grazie per aver scelto Cantina Josetta Saffirio',
+    'automatic_email_notice' => 'Questa è un\'email automatica, si prega di non rispondere direttamente a questo messaggio.'
+];
+?>

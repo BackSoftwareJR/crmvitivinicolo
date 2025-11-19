@@ -1,0 +1,1332 @@
+/**
+ * Wine Club Cart - CSS Professionale
+ * 
+ * Design elegante e minimalista per il carrello Wine Club
+ * Completamente ricostruito da zero
+*/
+
+/* Variabili CSS */
+:root {
+    --primary-color: #2c2c2c;
+    --secondary-color: #8b7355;
+    --accent-color: #d4af37;
+    --text-primary: #2c2c2c;
+    --text-secondary: #666;
+    --text-light: #999;
+    --background: #fafafa;
+    --white: #ffffff;
+    --border: #e5e5e5;
+    --error: #e74c3c;
+    --shadow: 0 2px 10px rgba(0,0,0,0.08);
+    --shadow-hover: 0 4px 20px rgba(0,0,0,0.12);
+    --transition: all 0.3s ease;
+}
+
+/* =====================================================
+   CART SECTION
+   ===================================================== */
+.wine-cart-section {
+    padding: 60px 0;
+    background: var(--background);
+    min-height: 60vh;
+}
+
+.cart-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Carrello */
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
+}
+
+.cart-title {
+    flex: 1;
+}
+
+.cart-title h1 {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+}
+
+.cart-subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.cart-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.btn-continue-shopping {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--white);
+    color: var(--primary-color);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-continue-shopping:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+/* Contenuto Carrello */
+.cart-content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 30px;
+    align-items: start;
+}
+
+/* Lista Prodotti */
+.cart-items-section {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+#cartItemsContainer {
+    padding: 0;
+}
+
+.cart-loading {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Carrello Vuoto */
+.cart-empty {
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.empty-icon {
+    color: var(--text-light);
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.cart-empty h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0 0 12px 0;
+}
+
+.cart-empty p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin: 0 0 24px 0;
+}
+
+/* Elementi Carrello */
+.cart-item-card {
+    display: grid;
+    grid-template-columns: 100px 1fr auto auto auto;
+    gap: 20px;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.cart-item-card:last-child {
+    border-bottom: none;
+}
+
+.cart-item-card:hover {
+    background: #fafafa;
+}
+
+/* Immagine Prodotto */
+.item-image {
+    width: 80px;
+    height: 100px;
+    flex-shrink: 0;
+    background: #f5f5f5;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.item-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.item-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0);
+    transition: background 0.3s ease;
+    border-radius: 8px;
+}
+
+.item-image:hover::after {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+}
+
+.item-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+}
+
+/* Dettagli Prodotto */
+.item-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+}
+
+.item-vintage {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0 0 4px 0;
+}
+
+.item-format {
+    font-size: 14px;
+    color: var(--text-light);
+    margin: 0 0 8px 0;
+}
+
+.item-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.price-amount {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.price-unit {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Quantità */
+.item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 20px;
+}
+
+.qty-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    transition: var(--transition);
+    padding: 0;
+}
+
+.qty-btn:hover:not(:disabled) {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--white);
+}
+
+.qty-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.qty-input {
+    width: 60px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--primary-color);
+    background: var(--white);
+}
+
+.qty-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* Totale Item */
+.item-total {
+    min-width: 100px;
+    text-align: right;
+    margin: 0 20px;
+}
+
+.total-amount {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+}
+
+.total-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Azioni Item */
+.item-actions {
+    flex-shrink: 0;
+}
+
+.btn-remove {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: #f5f5f5;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--error);
+    transition: var(--transition);
+    padding: 0;
+}
+
+.btn-remove:hover {
+    background: #ffe5e5;
+    color: var(--error);
+}
+
+/* Riepilogo Ordine */
+.cart-summary-section {
+    position: sticky;
+    top: 20px;
+}
+
+.cart-summary-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.summary-header {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.summary-details {
+    margin-bottom: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.summary-row.shipping-country-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 12px 0;
+}
+
+.summary-label {
+    color: var(--text-secondary);
+}
+
+.shipping-country-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--white);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    padding-right: 36px;
+}
+
+.shipping-country-select:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.1);
+}
+
+.shipping-country-select:hover {
+    border-color: var(--text-secondary);
+}
+
+.summary-value {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.summary-row.summary-total {
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    margin-top: 15px;
+    margin-bottom: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Azioni Riepilogo */
+.summary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.btn-back-to-shop,
+.btn-recent-orders {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: var(--white);
+    color: var(--primary-color);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.btn-back-to-shop:hover,
+.btn-recent-orders:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+.btn-back-to-shop svg,
+.btn-recent-orders svg {
+    flex-shrink: 0;
+}
+
+.btn-checkout {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent-color);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-checkout:hover:not(:disabled) {
+    background: #c19a2a;
+}
+
+.btn-checkout:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-clear-cart {
+    width: 100%;
+    padding: 12px;
+    background: var(--white);
+    color: var(--primary-color);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-clear-cart:hover {
+    background: #f5f5f5;
+}
+
+/* Info Riepilogo */
+.summary-info {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-item svg {
+    color: var(--accent-color);
+    flex-shrink: 0;
+}
+
+/* Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    background: var(--border);
+    color: var(--primary-color);
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-body p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding: 20px 24px;
+    border-top: 1px solid var(--border);
+}
+
+.btn-secondary {
+    padding: 10px 20px;
+    background: var(--white);
+    color: var(--primary-color);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    background: #f5f5f5;
+}
+
+.btn-danger {
+    padding: 10px 20px;
+    background: var(--error);
+    color: var(--white);
+    border: 1px solid var(--error);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+    border-color: #c0392b;
+}
+
+/* Notifiche */
+.cart-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000;
+    padding: 16px 20px;
+    background: var(--error);
+    color: var(--white);
+    border-radius: 8px;
+    box-shadow: var(--shadow-hover);
+    opacity: 0;
+    transform: translateX(100%);
+    transition: var(--transition);
+    max-width: 400px;
+}
+
+.cart-notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.cart-notification-error {
+    background: var(--error);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .cart-content-wrapper {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .cart-summary-section {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .wine-cart-section {
+        padding: 40px 0;
+    }
+    
+    .cart-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 30px;
+        margin-top: 80px !important; /* Ridotto da 130px */
+    }
+    
+    .cart-actions {
+        width: 100%;
+        order: -1; /* Mette il pulsante prima del titolo */
+    }
+    
+    .btn-continue-shopping {
+        padding: 8px 16px;
+        font-size: 13px;
+        gap: 6px;
+        width: auto;
+        display: inline-flex;
+    }
+    
+    .btn-continue-shopping svg {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .cart-title {
+        width: 100%;
+    }
+    
+    .cart-title h1 {
+        font-size: 26px;
+        margin-bottom: 6px;
+    }
+    
+    .cart-subtitle {
+        font-size: 13px;
+    }
+    
+    /* Layout card mobile completamente ridisegnato */
+    .cart-item-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 20px 16px;
+        position: relative;
+    }
+    
+    /* Sezione superiore: immagine + info */
+    .item-image {
+        width: 100%;
+        height: 200px;
+        margin-bottom: 16px;
+        border-radius: 8px;
+    }
+    
+    .item-details {
+        margin-bottom: 16px;
+        text-align: left;
+    }
+    
+    .item-name {
+        font-size: 17px;
+        margin-bottom: 6px;
+    }
+    
+    .item-vintage,
+    .item-format {
+        font-size: 13px;
+    }
+    
+    .item-price {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+    
+    .item-price::before {
+        content: 'Prezzo:';
+        font-size: 13px;
+        color: var(--text-secondary);
+        font-weight: 400;
+    }
+    
+    /* Controlli quantità */
+    .item-quantity {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 0;
+        padding: 16px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+    }
+    
+    .item-quantity::before {
+        content: 'Quantità';
+        font-size: 13px;
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+    
+    .qty-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .qty-input {
+        width: 50px;
+        height: 40px;
+        font-size: 15px;
+    }
+    
+    /* Totale */
+    .item-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 0 20px 0;
+        text-align: left;
+    }
+    
+    .item-total::before {
+        content: 'Totale';
+        font-size: 13px;
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+    
+    .total-amount {
+        font-size: 20px;
+    }
+    
+    .total-label {
+        display: none;
+    }
+    
+    /* Pulsante rimuovi */
+    .item-actions {
+        display: flex;
+        justify-content: center;
+        margin: 0;
+    }
+    
+    .btn-remove {
+        width: 100%;
+        height: 44px;
+        border-radius: 8px;
+        background: #fff5f5;
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .btn-remove::after {
+        content: 'Rimuovi dal carrello';
+        color: var(--error);
+    }
+    
+    .btn-remove:hover {
+        background: #ffe5e5;
+    }
+    
+    .product-image-zoom-content {
+        max-width: 90%;
+        padding: 2rem;
+    }
+    
+    /* Summary su mobile */
+    .cart-summary-card {
+        padding: 20px 16px;
+    }
+    
+    .summary-header h3 {
+        font-size: 18px;
+    }
+    
+    .summary-row {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+    
+    .summary-row.summary-total {
+        font-size: 16px;
+        padding-top: 12px;
+        margin-top: 12px;
+    }
+    
+    .btn-checkout {
+        padding: 13px;
+        font-size: 15px;
+    }
+    
+    .btn-back-to-shop,
+    .btn-recent-orders {
+        padding: 11px;
+        font-size: 13px;
+    }
+    
+    .info-item {
+        font-size: 11px;
+        margin-bottom: 10px;
+    }
+    
+    .info-item svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cart-header {
+        margin-bottom: 24px;
+    }
+    
+    .cart-title h1 {
+        font-size: 22px;
+    }
+    
+    .cart-subtitle {
+        font-size: 12px;
+    }
+    
+    .btn-continue-shopping {
+        padding: 7px 14px;
+        font-size: 12px;
+    }
+    
+    .cart-item-card {
+        padding: 16px 12px;
+    }
+    
+    .item-image {
+        height: 180px;
+    }
+    
+    .item-name {
+        font-size: 16px;
+    }
+    
+    .qty-btn {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .qty-input {
+        width: 45px;
+        height: 36px;
+    }
+}
+
+/* =====================================================
+   SEZIONE TI POTREBBE INTERESSARE ANCHE
+   ===================================================== */
+.related-wines-section {
+    padding: 60px 0;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+}
+
+.related-wines-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    gap: 20px;
+}
+
+.related-wines-header h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.btn-view-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--white);
+    color: var(--primary-color);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-view-more:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+.btn-view-more svg {
+    transition: transform 0.3s ease;
+}
+
+.btn-view-more:hover svg {
+    transform: translateX(4px);
+}
+
+.related-wines-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Stili card vino (riutilizzati dallo shop) */
+.related-wines-section .wine-card-new {
+    background: var(--white);
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.related-wines-section .wine-card-image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 160%;
+    background: #fafafa;
+    overflow: hidden;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.related-wines-section .wine-card-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.related-wines-section .wine-card-new:hover .wine-card-image {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.related-wines-section .wine-card-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.related-wines-section .wine-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+}
+
+.related-wines-section .wine-card-new:hover .wine-card-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.related-wines-section .wine-card-btn {
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 160px;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.related-wines-section .wine-card-btn-discover {
+    background: var(--white);
+    color: #1a1a1a;
+    border: 1px solid var(--white);
+}
+
+.related-wines-section .wine-card-btn-discover:hover {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.related-wines-section .wine-card-btn-cart {
+    background: #1a1a1a;
+    color: var(--white);
+    border: 1px solid #1a1a1a;
+}
+
+.related-wines-section .wine-card-btn-cart:hover {
+    background: #2c2c2c;
+    border-color: #2c2c2c;
+}
+
+.related-wines-section .wine-card-btn-cart:disabled {
+    background: #999;
+    border-color: #999;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.related-wines-section .wine-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.related-wines-section .wine-card-title {
+    font-size: 1.125rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin: 0 0 4px 0;
+    line-height: 1.4;
+    font-family: serif;
+    letter-spacing: -0.01em;
+}
+
+.related-wines-section .wine-card-subtitle {
+    font-size: 0.8125rem;
+    color: #86868b;
+    font-weight: 400;
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+}
+
+.related-wines-section .wine-card-vigna,
+.related-wines-section .wine-card-vintage {
+    color: #86868b;
+}
+
+.related-wines-section .wine-card-separator {
+    color: #86868b;
+    margin: 0 4px;
+}
+
+.related-wines-section .wine-card-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.related-wines-section .wine-price-current {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.related-wines-section .wine-price-original {
+    font-size: 0.875rem;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.related-wines-section .wine-card-limited-availability {
+    font-size: 0.75rem;
+    color: #f97316;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+/* Popup Zoom Immagine */
+.product-image-zoom-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.product-image-zoom-overlay.show {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.product-image-zoom-content {
+    max-width: 80%;
+    max-height: 85%;
+    position: relative;
+    padding: 3rem;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+}
+
+.product-image-zoom-content img {
+    max-width: 100%;
+    max-height: 75vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    display: block;
+}
+
+.product-image-zoom-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    border: 2px solid #1a1a1a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    z-index: 10000;
+    padding: 0;
+}
+
+.product-image-zoom-close svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.product-image-zoom-close:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+.product-image-zoom-close:active {
+    transform: scale(0.95);
+}
+
+/* Responsive per sezione correlati */
+@media (max-width: 1024px) {
+    .related-wines-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .related-wines-section {
+        padding: 40px 0;
+    }
+    
+    .related-wines-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .related-wines-header h2 {
+        font-size: 24px;
+    }
+    
+    .related-wines-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

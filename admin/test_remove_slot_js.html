@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Remove Slot JavaScript</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        pre { background: #f5f5f5; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        button { padding: 10px 20px; margin: 5px; background: #007cba; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #005a87; }
+        input { padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Test Remove Slot JavaScript</h1>
+    <p>Questo test verifica se il problema è nella chiamata fetch del frontend.</p>
+
+    <div class="test-section">
+        <h2>Test 1: Verifica Connessione Base</h2>
+        <button onclick="testBasicConnection()">Test Connessione Base</button>
+        <div id="basic-connection-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Test API Remove Slot</h2>
+        <label>Override ID: <input type="number" id="override-id" value="1" min="1"></label><br>
+        <button onclick="testRemoveSlotAPI()">Test Remove Slot API</button>
+        <div id="remove-slot-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: Test con Dati Reali</h2>
+        <button onclick="loadRealOverrides()">Carica Override Reali</button>
+        <div id="real-overrides"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 4: Debug Fetch</h2>
+        <button onclick="debugFetch()">Debug Fetch Request</button>
+        <div id="debug-result"></div>
+    </div>
+
+    <script>
+        // Test 1: Verifica connessione base
+        async function testBasicConnection() {
+            const resultDiv = document.getElementById('basic-connection-result');
+            resultDiv.innerHTML = '<span class="info">Testando connessione...</span>';
+            
+            try {
+                const response = await fetch('./api/calendar_events.php?start=2024-01-01&end=2024-01-31');
+                resultDiv.innerHTML = `<span class="success">✅ Connessione riuscita! Status: ${response.status}</span>`;
+                
+                const data = await response.json();
+                resultDiv.innerHTML += `<br><span class="info">Risposta JSON valida: ${data.success ? 'Sì' : 'No'}</span>`;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">❌ Errore connessione: ${error.message}</span>`;
+            }
+        }
+
+        // Test 2: Test API Remove Slot
+        async function testRemoveSlotAPI() {
+            const resultDiv = document.getElementById('remove-slot-result');
+            const overrideId = document.getElementById('override-id').value;
+            
+            resultDiv.innerHTML = '<span class="info">Testando API remove_slot...</span>';
+            
+            try {
+                const response = await fetch('./api/remove_slot.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        override_id: parseInt(overrideId)
+                    })
+                });
+                
+                resultDiv.innerHTML = `<span class="info">✅ Fetch completato! Status: ${response.status}</span>`;
+                
+                const data = await response.json();
+                resultDiv.innerHTML += `<br><span class="success">Risposta JSON valida</span>`;
+                resultDiv.innerHTML += `<br><pre>${JSON.stringify(data, null, 2)}</pre>`;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">❌ Errore fetch: ${error.message}</span>`;
+                console.error('Errore completo:', error);
+            }
+        }
+
+        // Test 3: Carica override reali
+        async function loadRealOverrides() {
+            const resultDiv = document.getElementById('real-overrides');
+            resultDiv.innerHTML = '<span class="info">Caricando override reali...</span>';
+            
+            try {
+                const response = await fetch('./api/calendar_events.php?start=2024-01-01&end=2024-12-31');
+                const data = await response.json();
+                
+                if (data.success && data.events_by_date) {
+                    let overrideCount = 0;
+                    let overrideList = '';
+                    
+                    Object.values(data.events_by_date).forEach(events => {
+                        events.forEach(event => {
+                            if (event.override_id) {
+                                overrideCount++;
+                                overrideList += `<div>ID: ${event.override_id} - Evento: ${event.title} - Data: ${event.date} ${event.time}</div>`;
+                            }
+                        });
+                    });
+                    
+                    resultDiv.innerHTML = `<span class="success">✅ Trovati ${overrideCount} override</span>`;
+                    resultDiv.innerHTML += `<br><div style="max-height: 200px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; margin-top: 10px;">${overrideList}</div>`;
+                } else {
+                    resultDiv.innerHTML = '<span class="error">❌ Nessun override trovato</span>';
+                }
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">❌ Errore: ${error.message}</span>`;
+            }
+        }
+
+        // Test 4: Debug fetch
+        async function debugFetch() {
+            const resultDiv = document.getElementById('debug-result');
+            resultDiv.innerHTML = '<span class="info">Debug fetch in corso...</span>';
+            
+            try {
+                console.log('Iniziando debug fetch...');
+                
+                const response = await fetch('./api/remove_slot.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        override_id: 1
+                    })
+                });
+                
+                console.log('Response ricevuta:', response);
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
+                const text = await response.text();
+                console.log('Response text:', text);
+                
+                resultDiv.innerHTML = `<span class="success">✅ Debug completato</span>`;
+                resultDiv.innerHTML += `<br><span class="info">Status: ${response.status}</span>`;
+                resultDiv.innerHTML += `<br><span class="info">Content-Type: ${response.headers.get('content-type')}</span>`;
+                resultDiv.innerHTML += `<br><pre>${text}</pre>`;
+                
+                // Prova a parsare JSON
+                try {
+                    const json = JSON.parse(text);
+                    resultDiv.innerHTML += `<br><span class="success">✅ JSON valido</span>`;
+                } catch (e) {
+                    resultDiv.innerHTML += `<br><span class="error">❌ JSON non valido: ${e.message}</span>`;
+                }
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">❌ Errore debug: ${error.message}</span>`;
+                console.error('Errore debug completo:', error);
+            }
+        }
+
+        // Inizializza la pagina
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Test Remove Slot JavaScript caricato');
+        });
+    </script>
+</body>
+</html> 

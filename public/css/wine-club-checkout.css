@@ -1,0 +1,636 @@
+/* =====================================================
+   WINE CLUB CHECKOUT - STYLES
+   =====================================================
+   Design elegante per il processo di checkout
+*/
+
+/* Variabili CSS */
+:root {
+    --primary-color: #2c2c2c;
+    --secondary-color: #8b7355;
+    --accent-color: #d4af37;
+    --text-primary: #2c2c2c;
+    --text-secondary: #666;
+    --text-light: #999;
+    --background: #fafafa;
+    --white: #ffffff;
+    --border: #e5e5e5;
+    --success: #27ae60;
+    --error: #e74c3c;
+    --warning: #f39c12;
+    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+    --shadow-hover: 0 4px 20px rgba(0,0,0,0.15);
+    --transition: all 0.3s ease;
+}
+
+/* =====================================================
+   CHECKOUT CONTAINER
+   ===================================================== */
+.wine-checkout {
+    padding: 30px 0;
+    background: var(--background);
+    min-height: 100vh;
+}
+
+.checkout-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =====================================================
+   STATI SPECIALI
+   ===================================================== */
+.checkout-denied,
+.checkout-empty {
+    text-align: center;
+    padding: 120px 20px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.denied-icon,
+.empty-icon {
+    margin-bottom: 30px;
+    color: var(--text-light);
+}
+
+.checkout-denied h2,
+.checkout-empty h2 {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.checkout-denied p,
+.checkout-empty p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+}
+
+/* =====================================================
+   CHECKOUT CONTENT
+   ===================================================== */
+.checkout-content {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.checkout-header {
+    padding: 40px 40px 20px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+.checkout-header h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--primary-color);
+    margin: 0 0 10px;
+}
+
+.checkout-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0;
+    min-height: 600px;
+}
+
+/* =====================================================
+   FORM DI CHECKOUT
+   ===================================================== */
+.checkout-form-section {
+    padding: 40px;
+    border-right: 1px solid var(--border);
+}
+
+.form-section {
+    margin-bottom: 40px;
+}
+
+.form-section h3 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--primary-color);
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select,
+.form-select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transition);
+    background: var(--white);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus,
+.form-select:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.1);
+}
+
+.form-group input.error,
+.form-group textarea.error {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+/* =====================================================
+   METODI DI PAGAMENTO
+   ===================================================== */
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.payment-option {
+    position: relative;
+}
+
+.payment-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.payment-option label {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--white);
+}
+
+.payment-option label:hover {
+    border-color: var(--secondary-color);
+    background: var(--background);
+}
+
+.payment-option input[type="radio"]:checked + label {
+    border-color: var(--secondary-color);
+    background: rgba(139, 115, 85, 0.05);
+}
+
+.payment-icon {
+    margin-right: 15px;
+    color: var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(139, 115, 85, 0.1);
+    border-radius: 8px;
+}
+
+.payment-info {
+    flex: 1;
+}
+
+.payment-info strong {
+    display: block;
+    color: var(--primary-color);
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.payment-info span {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* =====================================================
+   PULSANTI FORM
+   ===================================================== */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+/* =====================================================
+   RIEPILOGO ORDINE
+   ===================================================== */
+.checkout-summary {
+    background: var(--background);
+    padding: 40px;
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}
+
+.summary-header {
+    margin-bottom: 30px;
+}
+
+.summary-header h3 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.summary-items {
+    margin-bottom: 30px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.item-info h4 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    margin: 0 0 5px;
+}
+
+.item-info p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0 0 5px;
+}
+
+.item-quantity {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    background: var(--white);
+    padding: 2px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.item-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* =====================================================
+   TOTALI
+   ===================================================== */
+.summary-totals {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 0.95rem;
+}
+
+.total-row:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+}
+
+.total-row span:first-child {
+    color: var(--text-secondary);
+}
+
+.total-row span:last-child {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.total-row.final-total {
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding-top: 15px;
+    margin-top: 10px;
+    border-top: 2px solid var(--secondary-color);
+}
+
+.free-shipping {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.shipping-notice {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.shipping-notice p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+/* =====================================================
+   INFORMAZIONI AGGIUNTIVE
+   ===================================================== */
+.summary-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.info-item svg {
+    color: var(--secondary-color);
+    flex-shrink: 0;
+}
+
+/* =====================================================
+   MESSAGGI
+   ===================================================== */
+.checkout-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    max-width: 400px;
+    animation: slideIn 0.3s ease;
+}
+
+.checkout-message.error {
+    background: var(--error);
+    color: var(--white);
+}
+
+.message-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-hover);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* =====================================================
+   PULSANTI
+   ===================================================== */
+.btn-primary,
+.btn-secondary {
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    display: inline-block;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--white);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-primary:hover {
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--primary-color);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--background);
+    border-color: var(--secondary-color);
+}
+
+/* =====================================================
+   SUMMARY ACTIONS (CTA nel riepilogo)
+   ===================================================== */
+.summary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.btn-pay-now {
+    width: 100%;
+    padding: 16px 24px;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-pay-now:hover:not(:disabled) {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-pay-now:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-pay-now svg {
+    width: 20px;
+    height: 20px;
+}
+
+.btn-back-to-shop {
+    width: 100%;
+    padding: 12px 24px;
+    background: var(--white);
+    color: var(--primary-color);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.btn-back-to-shop:hover {
+    background: var(--background);
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.btn-back-to-shop svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 768px) {
+    .wine-checkout {
+        padding: 15px 0;
+    }
+    
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .checkout-form-section {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+    
+    .checkout-summary {
+        position: static;
+    }
+    
+    .checkout-header {
+        padding: 30px 20px 20px;
+    }
+    
+    .checkout-header h1 {
+        font-size: 2rem;
+    }
+    
+    .checkout-form-section {
+        padding: 30px 20px;
+    }
+    
+    .checkout-summary {
+        padding: 30px 20px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .payment-methods {
+        gap: 10px;
+    }
+    
+    .payment-option label {
+        padding: 15px;
+    }
+    
+    .payment-icon {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wine-checkout {
+        padding: 0;
+    }
+    
+    .checkout-container {
+        padding: 0 10px;
+    }
+    
+    .checkout-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .checkout-form-section,
+    .checkout-summary {
+        padding: 20px 15px;
+    }
+    
+    .summary-item {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .item-price {
+        align-self: flex-end;
+    }
+}

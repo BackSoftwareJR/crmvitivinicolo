@@ -1,0 +1,687 @@
+/**
+ * Wine Events Styles - Josetta Saffirio Design System
+ * 
+ * Stili per la pagina eventi dedicati del Wine Club
+ * Design Apple-style minimalistico e touch-friendly
+ * Version: 1.0.0
+ */
+
+/* CSS Variables - Coerenti con il design system */
+:root {
+    --primary-beige: #EAE5D9;
+    --accent-gold: #A39067;
+    --text-dark: #333333;
+    --text-light: #6B7280;
+    --white: #FFFFFF;
+    --border-light: #E5E7EB;
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-elegant: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.12);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Wine Events Hero Section - Clean Design */
+.wine-events-hero {
+    position: relative;
+    padding: 8rem 0 6rem;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+    text-align: center;
+    animation: heroReveal 1.5s ease-out forwards;
+    border-bottom: 1px solid rgba(163, 144, 103, 0.1);
+}
+
+.wine-events-container {
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 4rem;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: contentFadeIn 1s ease-out 0.5s forwards;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.wine-events-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.wine-events-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 3rem;
+    color: var(--text-dark);
+    text-transform: none;
+    letter-spacing: -0.3px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: titleReveal 1.5s cubic-bezier(0.19, 1, 0.22, 1) 0.4s forwards;
+    will-change: transform, opacity;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.wine-events-description {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: descReveal 1.2s ease-out 1.2s forwards;
+}
+
+.wine-events-description p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    font-weight: 300;
+    margin: 0 0 3rem 0;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.wine-events-actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: ctaReveal 1s ease-out 1.6s forwards;
+}
+
+.wine-events-actions .event-btn {
+    padding: 1rem 2rem;
+    font-size: 0.9rem;
+    max-width: 220px;
+}
+
+/* Events Section */
+.wine-events-section {
+    padding: 8rem 0;
+    background: #fafafa;
+    position: relative;
+}
+
+.wine-events-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(234, 229, 217, 0.05) 0%, rgba(255, 255, 255, 0.95) 100%);
+    z-index: 0;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Event Card - Clean Apple-style Design */
+.event-card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: var(--transition);
+    border: 1px solid rgba(163, 144, 103, 0.08);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    backdrop-filter: blur(10px);
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    border-color: rgba(163, 144, 103, 0.2);
+}
+
+.event-date {
+    background: var(--white);
+    color: var(--accent-gold);
+    padding: 2rem 2rem 1.5rem;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid rgba(163, 144, 103, 0.1);
+}
+
+.event-day {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.event-month {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-gold);
+    opacity: 0.8;
+}
+
+.event-content {
+    padding: 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.event-access-badge {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    align-self: flex-start;
+    border: 1px solid;
+}
+
+.event-access-badge.adopter-only {
+    background: rgba(139, 69, 19, 0.1);
+    color: #8B4513;
+    border-color: rgba(139, 69, 19, 0.2);
+}
+
+.event-access-badge.member-access {
+    background: rgba(163, 144, 103, 0.1);
+    color: var(--accent-gold);
+    border-color: rgba(163, 144, 103, 0.2);
+}
+
+.event-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.event-content p {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 300;
+}
+
+.event-actions {
+    margin-top: auto;
+}
+
+/* Event Buttons - Clean Apple-style */
+.event-btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-align: center;
+    transition: var(--transition);
+    text-transform: none;
+    letter-spacing: 0.3px;
+    position: relative;
+    overflow: hidden;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    max-width: 180px;
+}
+
+.event-btn.primary {
+    background: var(--accent-gold);
+    color: var(--white);
+    box-shadow: 0 2px 8px rgba(163, 144, 103, 0.2);
+}
+
+.event-btn.primary:hover {
+    background: #8B7A5A;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(163, 144, 103, 0.3);
+}
+
+.event-btn.secondary {
+    background: transparent;
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+}
+
+.event-btn.secondary:hover {
+    background: var(--accent-gold);
+    color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(163, 144, 103, 0.2);
+}
+
+.event-btn.large {
+    padding: 1.2rem 3rem;
+    font-size: 1rem;
+    max-width: 300px;
+}
+
+/* Tasting Room Section */
+.tasting-room-section {
+    padding: 8rem 0;
+    background: var(--white);
+    position: relative;
+    border-top: 1px solid rgba(163, 144, 103, 0.1);
+}
+
+.tasting-room-card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow-elegant);
+    overflow: hidden;
+    border: 1px solid rgba(163, 144, 103, 0.1);
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.tasting-room-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--accent-gold), var(--primary-beige), var(--accent-gold));
+}
+
+.tasting-room-content {
+    padding: 3rem;
+    text-align: center;
+}
+
+.tasting-room-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.tasting-room-content h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+}
+
+.tasting-room-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--accent-gold);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.tasting-room-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.tasting-room-actions {
+    margin-top: 2rem;
+}
+
+/* Events CTA Section */
+.events-cta-section {
+    padding: 8rem 0;
+    background: #fafafa;
+    position: relative;
+    border-top: 1px solid rgba(163, 144, 103, 0.1);
+}
+
+.events-cta-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.events-cta-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.events-cta-content h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+}
+
+.events-cta-content p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+}
+
+.events-cta-actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Animations */
+@keyframes heroReveal {
+    0% {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes contentFadeIn {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes titleReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    20% {
+        opacity: 0.4;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes descReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+    .wine-events-container {
+        max-width: 1200px;
+        padding: 0 3rem;
+    }
+    
+    .wine-events-title h1 {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 1200px) {
+    .wine-events-title h1 {
+        font-size: 3.2rem;
+    }
+    
+    .wine-events-description p {
+        font-size: 1.1rem;
+    }
+    
+    .events-grid {
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .wine-events-container {
+        padding: 0 2rem;
+    }
+    
+    .wine-events-title h1 {
+        font-size: 2.8rem;
+    }
+    
+    .wine-events-description p {
+        font-size: 1rem;
+    }
+    
+    .events-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .tasting-room-content {
+        padding: 2rem;
+    }
+    
+    .tasting-room-content h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .wine-events-hero {
+        padding: 6rem 0 4rem;
+    }
+    
+    .wine-events-title h1 {
+        font-size: 2.4rem;
+        margin-bottom: 2rem;
+    }
+    
+    .wine-events-description p {
+        font-size: 1rem;
+    }
+    
+    .wine-events-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .wine-events-actions .event-btn {
+        max-width: 280px;
+        width: 100%;
+    }
+    
+    .wine-events-container {
+        padding: 0 1rem;
+    }
+    
+    .wine-events-section {
+        padding: 6rem 0;
+    }
+    
+    .events-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .event-content {
+        padding: 1.5rem;
+    }
+    
+    .event-content h3 {
+        font-size: 1.3rem;
+    }
+    
+    .event-btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.85rem;
+    }
+    
+    .tasting-room-section {
+        padding: 6rem 0;
+    }
+    
+    .events-cta-section {
+        padding: 6rem 0;
+    }
+    
+    .events-cta-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .events-cta-content h2 {
+        font-size: 2rem;
+    }
+    
+    .events-cta-content p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .wine-events-title h1 {
+        font-size: 2rem;
+    }
+    
+    .wine-events-description p {
+        font-size: 0.95rem;
+    }
+    
+    .event-content {
+        padding: 1.25rem;
+    }
+    
+    .event-content h3 {
+        font-size: 1.2rem;
+    }
+    
+    .event-btn {
+        padding: 0.7rem 1.25rem;
+        font-size: 0.8rem;
+    }
+    
+    .tasting-room-content {
+        padding: 1.5rem;
+    }
+    
+    .tasting-room-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    .events-cta-content h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Fix per overflow orizzontale */
+body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+}
+
+.wine-events-container,
+.events-grid,
+.tasting-room-card,
+.events-cta-content {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Hover effects per touch devices */
+@media (hover: none) {
+    .event-card:hover {
+        transform: none;
+        box-shadow: var(--shadow-card);
+    }
+    
+    .event-btn:hover {
+        transform: none;
+    }
+    
+    .event-card:hover::before {
+        opacity: 0;
+    }
+}
+
+/* Focus states per accessibilità */
+.event-btn:focus {
+    outline: 3px solid rgba(163, 144, 103, 0.3);
+    outline-offset: 2px;
+}
+
+.event-card:focus-within {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 4px;
+}
+
+/* Print styles */
+@media print {
+    .wine-events-hero {
+        height: auto;
+        min-height: auto;
+        background: none;
+        color: var(--text-dark);
+    }
+    
+    .event-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid var(--border-light);
+    }
+    
+    .event-btn {
+        display: none;
+    }
+}

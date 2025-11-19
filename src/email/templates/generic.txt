@@ -1,0 +1,47 @@
+{{#payment_link}}
+LINK DI PAGAMENTO
+
+{{#user_name}}
+Ciao {{user_name}},
+
+{{/user_name}}
+È arrivato il momento di rinnovare il tuo abbonamento e continuare a vivere con noi esperienze uniche.
+
+Ti inviamo il link per completare il pagamento del tuo abbonamento.
+
+DETTAGLI ABBONAMENTO
+
+{{#subscription_number}}
+Numero Abbonamento: {{subscription_number}}
+{{/subscription_number}}
+{{#subscription_type}}
+Tipo: {{subscription_type}}
+{{/subscription_type}}
+{{#amount}}
+Importo: € {{amount}}
+{{/amount}}
+{{#expiry_date}}
+Link valido fino al: {{expiry_date}}
+{{/expiry_date}}
+
+Completa il Pagamento:
+{{payment_link}}
+
+Se il pulsante non funziona, copia e apri questo link per completare direttamente il pagamento:
+{{payment_link}}
+
+Gestisci il tuo abbonamento dalla tua area personale: puoi visualizzare lo storico dei pagamenti, le informazioni del tuo abbonamento e molto altro.
+
+{{#manage_url}}
+Accedi alla tua area personale: {{manage_url}}
+{{/manage_url}}
+
+Per modifiche sull'abbonamento, annullamento o altre richieste, scrivici a info@josettasaffirio.com.
+
+Hai qualche dubbio? Scrivici a info@josettasaffirio.com oppure consulta la sezione FAQ nella pagina del tuo abbonamento.
+
+Grazie per aver scelto di vivere con noi esperienze uniche.
+
+Taste the time
+Il team Saffirio
+{{/payment_link}}
